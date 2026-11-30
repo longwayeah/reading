@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>阅读记录 Reading Records</title>
+<title>测试版 TEST · 阅读记录</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -47,9 +47,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .en{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:2px;font-family:"Noto Sans SC",sans-serif}
 .stat .v{font-size:clamp(24px,3vw,32px);font-weight:700;font-variant-numeric:tabular-nums}.stat .k{font-size:14px;color:var(--mute)}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:14px}
-.book{text-decoration:none;color:inherit}
+.book{text-decoration:none;color:inherit;display:block}
+.bk .again{margin-top:6px;font-size:13px;padding:6px 10px;min-height:36px}
 .cover{aspect-ratio:2/3;border-radius:8px 12px 12px 8px;position:relative;overflow:hidden;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.12);display:flex;padding:12px;color:#fff}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.covpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.covpick button{padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--line);height:96px;min-height:0}
+.covpick img{width:100%;height:100%;object-fit:cover;display:block}
+.cover{background-image:linear-gradient(155deg,rgba(255,255,255,.16),rgba(0,0,0,.14))}
+.cover.def-article,.cover.def-abook{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 9px),linear-gradient(155deg,rgba(255,255,255,.14),rgba(0,0,0,.16))}
+.cover.def-novel,.cover.def-other{background-image:radial-gradient(circle at 80% 12%,rgba(255,255,255,.22) 0 18%,transparent 19%),linear-gradient(155deg,rgba(255,255,255,.14),rgba(0,0,0,.16))}
+.cover.def-magazine,.cover.def-nonfiction{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 6px,transparent 6px 14px),linear-gradient(155deg,rgba(255,255,255,.14),rgba(0,0,0,.16))}
+.cover .dc{position:absolute;inset:9px 9px 9px 14px;border:1px solid rgba(255,255,255,.55);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.cover .dc i{font-style:normal}
+.cover .dc .tp{position:absolute;top:8px;left:0;right:0;font-size:10px;letter-spacing:.12em;opacity:.85}
+.cover .dc b{font:600 19px/1.25 "Noto Serif SC",serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cover .dc .orn{font-size:16px;margin-top:8px;opacity:.8}
+.cover .dc .au{position:absolute;bottom:9px;left:6px;right:6px;font-size:11px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover img{z-index:1}
 .cover span{font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .book .t{font-weight:500;margin-top:8px;overflow-wrap:anywhere}.book .m{font-size:13px;color:var(--mute)}
 .bars{display:flex;align-items:flex-end;gap:3px;height:160px;margin-top:12px}
@@ -78,17 +93,30 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){.bookhead{grid-template-columns:minmax(0,1fr)}.bookhead .cover{max-width:150px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cal{gap:4px}.cal .d{padding:3px 4px}.cal .d small{display:none}}
+#artstrip{margin:4px 0 14px}
+#artstrip a.as{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fbf7ef}
+#artstrip .th{flex:0 0 64px;width:64px;height:64px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#e9dcc6,#d7c3a3)}
+#artstrip .th img{width:64px;height:64px;object-fit:cover;display:block}
+#artstrip .tx{flex:1;min-width:0}
+#artstrip .k{font-size:12px;color:var(--mute);letter-spacing:.04em}
+#artstrip .z{font-size:16px;line-height:1.4;margin-top:2px}
+#artstrip .e{font-size:13px;font-style:italic;color:var(--mute);line-height:1.35}
+#artstrip .go{flex:0 0 auto;font-size:22px;color:var(--mute)}
+#artstrip .hd{display:block;margin:4px 4px 0 auto;background:none;border:0;color:var(--mute);font-size:12px;padding:6px 4px;min-height:32px}
+#artstrip.off .hd{margin:0 0 0 auto}
 </style>
 </head>
 <body>
+<div style="background:#b23a35;color:#fff;text-align:center;padding:8px;font:600 15px system-ui">测试版 TEST VERSION — 这里的记录与正式版分开 Records here are separate from the real tracker</div>
 <div class="band">
   <h1>阅读记录 <span style="font-weight:600;font-size:.6em;color:var(--mute)">Reading Records</span></h1>
   <nav id="nav"><a href="#overview" data-v="overview">总览 Overview</a><a href="#month" data-v="month">月份 Month</a><a href="#books" data-v="books">书架 Shelf</a><a href="#data" data-v="data">数据 Data</a></nav>
+  <div id="artstrip"></div>
   <div id="note"></div>
   <main id="view"></main>
 </div>
 <div class="toast" id="toast"></div>
-<script id="state" type="application/json">{"v":1,"sample":true,"running":null,"books":[{"id":"b1","title":"三体","author":"刘慈欣","type":"novel","status":"reading","rating":0,"cover":""},{"id":"b2","title":"日経WOMAN 2022年11月号","author":"","type":"magazine","status":"reading","rating":0,"cover":""},{"id":"b3","title":"Translation and Technology","author":"","type":"abook","status":"done","rating":4,"cover":"","finished":"2026-11-26","note":"机器翻译史的梳理很清楚，适合课上做背景阅读。"},{"id":"b4","title":"雪国","author":"川端康成","type":"novel","status":"wish","rating":0,"cover":""},{"id":"b5","title":"Post-editing in practice","author":"","type":"article","status":"wish","rating":0,"cover":""}],"sessions":[{"id":"s1","book":"b1","date":"2026-11-23","min":35,"start":"21:10","end":"21:45"},{"id":"s2","book":"b2","date":"2026-11-24","min":20,"start":"12:30","end":"12:50"},{"id":"s3","book":"b1","date":"2026-11-25","min":48,"start":"21:00","end":"21:48"},{"id":"s4","book":"b3","date":"2026-11-26","min":30,"start":"09:15","end":"09:45"},{"id":"s5","book":"b1","date":"2026-11-27","min":62,"start":"20:30","end":"21:32"},{"id":"s6","book":"b2","date":"2026-11-28","min":25,"start":"13:05","end":"13:30"}]}</script>
+<script id="state" type="application/json">{"v":1,"sample":true,"running":null,"books":[{"id":"b1","title":"红楼梦","author":"曹雪芹 Cao Xueqin","type":"novel","status":"reading","rating":0,"cover":""},{"id":"b2","title":"National Geographic","author":"","type":"magazine","status":"reading","rating":0,"cover":""},{"id":"b3","title":"A Mathematical Theory of Communication","author":"Claude E. Shannon","type":"article","status":"done","rating":5,"cover":"","finished":"2026-11-26","note":"信息论的起点，比想象中好读。 Where information theory began — more readable than I expected."},{"id":"b4","title":"Pride and Prejudice","author":"Jane Austen","type":"novel","status":"wish","rating":0,"cover":""},{"id":"b5","title":"The Structure of Scientific Revolutions","author":"Thomas S. Kuhn","type":"abook","status":"wish","rating":0,"cover":""}],"sessions":[{"id":"s1","book":"b1","date":"2026-11-23","min":35,"start":"21:10","end":"21:45"},{"id":"s2","book":"b2","date":"2026-11-24","min":20,"start":"12:30","end":"12:50"},{"id":"s3","book":"b1","date":"2026-11-25","min":48,"start":"21:00","end":"21:48"},{"id":"s4","book":"b3","date":"2026-11-26","min":30,"start":"09:15","end":"09:45"},{"id":"s5","book":"b1","date":"2026-11-27","min":62,"start":"20:30","end":"21:32"},{"id":"s6","book":"b2","date":"2026-11-28","min":25,"start":"13:05","end":"13:30"}]}</script>
 <script>
 {
   let toast2 = function(t) {
@@ -123,7 +151,50 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
     S.sample = false;
   }, cover2 = function(b, size) {
     const col = (TYPES[b.type] || TYPES.other)[1];
-    return `<div class="cover" style="background:linear-gradient(155deg,${col},${col}cc)${size ? ";width:" + size + "px" : ""}">${b.cover ? `<img alt="" src="${esc(b.cover)}">` : `<span>${esc(b.title)}</span>`}</div>`;
+    const ty = (TYPES[b.type] || TYPES.other)[0];
+    return `<div class="cover def-${esc(b.type || "other")}" style="background-color:${col}${size ? ";width:" + size + "px" : ""}"><div class="dc"><i class="tp">${esc(ty)}</i><b>${esc(b.title)}</b><i class="orn">\u2766</i><i class="au">${esc(b.author || "")}</i></div>${b.cover ? `<img alt="" src="${esc(b.cover)}" onerror="this.style.display='none'">` : ""}</div>`;
+  }, getJSON2 = function(u) {
+    return fetch(u).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }, coverSearch2 = function(title, author) {
+    const g = getJSON2("https://www.googleapis.com/books/v1/volumes?maxResults=10&q=" + encodeURIComponent("intitle:" + title + (author ? " inauthor:" + author : ""))).then((j) => (j.items || []).map((it) => it.volumeInfo && it.volumeInfo.imageLinks && (it.volumeInfo.imageLinks.thumbnail || it.volumeInfo.imageLinks.smallThumbnail)).filter(Boolean).map((u) => u.replace(/^http:/, "https:").replace("&edge=curl", ""))).catch(() => []);
+    const o = getJSON2("https://openlibrary.org/search.json?limit=10&fields=cover_i&title=" + encodeURIComponent(title) + (author ? "&author=" + encodeURIComponent(author) : "")).then((j) => (j.docs || []).filter((d) => d.cover_i).map((d) => "https://covers.openlibrary.org/b/id/" + d.cover_i + "-M.jpg")).catch(() => []);
+    return Promise.all([g, o]).then(([a, b]) => {
+      const out = [];
+      a.concat(b).forEach((u) => {
+        if (out.indexOf(u) < 0) out.push(u);
+      });
+      return out.slice(0, 12);
+    });
+  }, findCovers2 = function(b) {
+    const au = (b.author || "").split(/[ ,，、]+/)[0];
+    return coverSearch2(b.title, au).then((l) => l.length || !au ? l : coverSearch2(b.title, ""));
+  }, autoCover2 = function(id) {
+    const b = book(id);
+    if (!b || b.cover || !AUTO_COVER[b.type]) return;
+    findCovers2(b).then((l) => {
+      const x = book(id);
+      if (l[0] && x && !x.cover) {
+        x.cover = l[0];
+        save2();
+      }
+    }).catch(() => {
+    });
+  }, readOf2 = function(b, date) {
+    const st = readStarts(b);
+    let k = 0;
+    for (let i = 1; i < st.length; i++) if (st[i] && date >= st[i]) k = i;
+    return k + 1;
+  }, readStats2 = function(b, k) {
+    let m = 0, first = null, last = null;
+    for (const s of S.sessions) if (s.book === b.id && readOf2(b, s.date) === k) {
+      m += s.min;
+      if (!first || s.date < first) first = s.date;
+      if (!last || s.date > last) last = s.date;
+    }
+    return { m, first, last };
   }, totals2 = function(id) {
     let m = 0, days = /* @__PURE__ */ new Set(), first = null, last = null;
     for (const s of S.sessions) if (s.book === id) {
@@ -195,7 +266,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
    <div class="wk">${WD.map(([z, e]) => `<span>${z}<br>${e}</span>`).join("")}</div></div>`;
   }, shelfItem2 = function(b) {
     const t = totals2(b.id);
-    return `<a class="book" href="#book-${esc(b.id)}">${cover2(b)}<div class="t">${esc(b.title)}</div><div class="m">${fmt(t.m)} \xB7 ${t.days} \u5929 days${b.rating ? " \xB7 " + "\u2605".repeat(b.rating) : ""}</div>${b.status === "done" && b.note ? `<div class="note">\u201C${esc(b.note)}\u201D</div>` : ""}</a>`;
+    return (b.status === "done" ? `<div class="bk">` : "") + `<a class="book" href="#book-${esc(b.id)}">${cover2(b)}<div class="t">${esc(b.title)}</div><div class="m">${fmt(t.m)} \xB7 ${t.days} \u5929 days${b.rating ? " \xB7 " + "\u2605".repeat(b.rating) : ""}${doneReads(b) > 1 ? ` \xB7 <b>\xD7${doneReads(b)}</b>` : ""}${b.status === "reading" && readNo(b) > 1 ? ` \xB7 \u7B2C${readNo(b)}\u904D Read #${readNo(b)}` : ""}</div>${b.status === "done" && b.note ? `<div class="note">\u201C${esc(b.note)}\u201D</div>` : ""}</a>` + (b.status === "done" ? `<button class="ghost again" data-again="${esc(b.id)}">\u21BB \u518D\u8BFB\u4E00\u904D Read again</button></div>` : "");
   }, wishList2 = function(g) {
     const L = S.books.filter((b) => b.status === "wish" && (TYPES[b.type] || TYPES.other)[2] === g);
     return `<div class="card"><h3 style="color:${GROUPS[g][1]}">${GROUPS[g][0]} (${L.length})</h3>${L.length ? L.map((b) => `<div class="wish"><i style="background:${(TYPES[b.type] || TYPES.other)[1]}"></i><div><a href="#book-${esc(b.id)}">${esc(b.title)}</a><div class="sub">${esc(b.author)}${b.author ? " \xB7 " : ""}${(TYPES[b.type] || TYPES.other)[0]}</div></div><button class="ghost" data-go="${esc(b.id)}">\u5F00\u59CB\u8BFB Start</button></div>`).join("") : `<p class="empty">\u8FD8\u6CA1\u6709 Nothing yet.</p>`}</div>`;
@@ -236,7 +307,12 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
    <h3 style="margin-top:22px">\u672C\u6708\u8BFB\u4E86\u4EC0\u4E48 What you read</h3>
    <div class="rank">${rk.length ? rk.map(([id, m]) => {
       var _a2, _b;
-      return `<div><a href="#book-${esc(id)}">${esc(((_a2 = book(id)) == null ? void 0 : _a2.title) || "?")}</a><span class="sub">${fmt(m)}</span><span class="bar" style="width:${m / rmx * 100}%;background:${(TYPES[(_b = book(id)) == null ? void 0 : _b.type] || TYPES.other)[1]}"></span></div>`;
+      return `<div><a href="#book-${esc(id)}">${esc(((_a2 = book(id)) == null ? void 0 : _a2.title) || "?")}${(() => {
+        const bk = book(id);
+        if (!bk || !(bk.history || []).length) return "";
+        const ks = [...new Set(S.sessions.filter((s) => s.book === id && s.date.startsWith(ym)).map((s) => readOf2(bk, s.date)))].sort();
+        return ` <span class="sub">\xB7 \u7B2C${ks.join("\u3001")}\u904D Read #${ks.join(", #")}</span>`;
+      })()}</a><span class="sub">${fmt(m)}</span><span class="bar" style="width:${m / rmx * 100}%;background:${(TYPES[(_b = book(id)) == null ? void 0 : _b.type] || TYPES.other)[1]}"></span></div>`;
     }).join("") : `<p class="empty">\u8FD9\u4E2A\u6708\u8FD8\u6CA1\u6709\u8BB0\u5F55 No reading logged this month.</p>`}</div></section>`;
   }, booksView2 = function() {
     const reading = S.books.filter((b) => b.status === "reading"), done = S.books.filter((b) => b.status === "done").sort((x, y) => (y.finished || "").localeCompare(x.finished || ""));
@@ -253,23 +329,34 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
     if (!b) return `<p class="empty">\u627E\u4E0D\u5230\u8FD9\u672C\u4E66 Book not found. <a href="#books">\u4E66\u67B6 Shelf</a></p>`;
     const t = totals2(id), ss = S.sessions.filter((s) => s.book === id).sort((a, c) => (c.date + (c.start || "")).localeCompare(a.date + (a.start || "")));
     return `<section class="card bookhead" style="margin-top:20px">
-   <div>${cover2(b)}<label style="margin-top:10px">\u6362\u5C01\u9762 Cover image<input type="file" accept="image/*" id="cov"></label></div>
+   <div>${cover2(b)}<div class="row" style="margin-top:10px"><button id="findcov">\u5728\u7F51\u4E0A\u627E\u5C01\u9762 Find cover online</button>${b.cover ? `<button class="ghost" id="rmcov">\u53BB\u6389\u5C01\u9762 Remove</button>` : ""}</div>
+    <label style="margin-top:8px">\u6216\u4E0A\u4F20\u56FE\u7247 Or upload an image<input type="file" accept="image/*" id="cov"></label><div id="covpick"></div></div>
    <div><h2>${esc(b.title)}</h2><div class="sub">${b.author ? esc(b.author) + " \xB7 " : ""}${(TYPES[b.type] || TYPES.other)[0]} \xB7 ${GROUPS[(TYPES[b.type] || TYPES.other)[2]][0]}</div>
     <div class="stats" style="margin-top:12px">${[["\u7D2F\u8BA1 Total", fmtV(t.m)], ["\u9605\u8BFB\u5929\u6570 Days", V(t.days + " \u5929", t.days + " days")], ["\u5F00\u59CB Started", t.first || "\u2014"], ["\u6700\u8FD1 Last read", t.last || "\u2014"]].map(([k, v]) => `<div class="stat"><div class="v" style="font-size:20px">${v}</div><div class="k">${k}</div></div>`).join("")}</div>
     <label style="margin-top:10px;max-width:280px">\u7C7B\u578B Type<select id="btype">${Object.entries(TYPES).map(([k, [n, , g]]) => `<option value="${k}"${k === b.type ? " selected" : ""}>${n}\uFF08${GROUPS[g][0]}\uFF09</option>`).join("")}</select></label>
-    <div class="row" style="margin-top:14px">${b.status === "wish" ? `<button class="pri" data-go="${esc(b.id)}">\u5F00\u59CB\u8BFB Start reading</button>` : `<button class="pri" id="tog">${b.status === "done" ? "\u6807\u4E3A\u5728\u8BFB Mark as reading" : "\u6807\u4E3A\u8BFB\u5B8C Mark finished"}</button>`}<button class="del" id="delb">\u5220\u9664 Delete</button></div>
+    <div class="row" style="margin-top:14px">${b.status === "wish" ? `<button class="pri" data-go="${esc(b.id)}">\u5F00\u59CB\u8BFB Start reading</button>` : `${b.status === "done" ? `<button class="pri" id="again">\u518D\u8BFB\u4E00\u904D Read again</button><button class="ghost" id="tog">\u64A4\u9500\u8BFB\u5B8C Undo finished</button>` : `<button class="pri" id="tog">\u6807\u4E3A\u8BFB\u5B8C Mark finished</button>`}`}<button class="del" id="delb">\u5220\u9664 Delete</button></div>
     ${b.status === "done" ? `<label style="margin-top:10px;max-width:220px">\u8BFB\u5B8C\u65E5\u671F Finished on<input type="date" id="fin" value="${esc(b.finished || "")}"></label>` : ""}
    </div></section>
-   ${b.status !== "wish" ? `<section class="card" id="reflbox" style="margin-top:20px"><h2>\u8BFB\u540E\u611F Reflection</h2>
+   ${b.status !== "wish" ? `<section class="card" id="reflbox" style="margin-top:20px"><h2>\u8BFB\u540E\u611F Reflection${readNo(b) > 1 ? ` <span class="sub">\xB7 \u7B2C${readNo(b)}\u904D Read #${readNo(b)}</span>` : ""}</h2>
     <p class="sub">\u6253\u5206\u5E76\u5199\u4E00\u4E24\u53E5\u8BDD\uFF1A\u5370\u8C61\u6700\u6DF1\u7684\u4E00\u70B9\uFF0C\u6216\u5BF9\u7814\u7A76/\u751F\u6D3B\u6709\u4EC0\u4E48\u7528\u3002Rate it and write a sentence or two.</p>
     <div class="stars" aria-label="rating">${[1, 2, 3, 4, 5].map((i) => `<button data-r="${i}" aria-label="${i} stars">${i <= b.rating ? "\u2605" : "\u2606"}</button>`).join("")}</div>
     <textarea class="refl" id="refl" rows="3" maxlength="400" placeholder="\u4E00\u4E24\u53E5\u8BDD A sentence or two\u2026">${esc(b.note || "")}</textarea>
     <div class="row" style="margin-top:8px"><button class="pri" id="savenote">\u4FDD\u5B58 Save</button></div></section>` : ""}
+   ${(b.history || []).length ? `<section class="card" style="margin-top:20px"><h2>\u9605\u8BFB\u5386\u7A0B Reads (${readNo(b)})</h2>
+    ${(b.history || []).map((h, i) => {
+      const r = readStats2(b, i + 1);
+      return `<div class="wish" style="grid-template-columns:auto minmax(0,1fr)"><b style="color:var(--teal)">\u7B2C${i + 1}\u904D<br><span class="sub">Read #${i + 1}</span></b><div><div>${esc(h.started || r.first || "\u2014")} \u2192 ${esc(h.finished || "\u2014")} \xB7 ${fmt(r.m)} \xB7 <span style="color:#d3a20a">${stars(h.rating)}</span></div>${h.note ? `<div class="sub">\u201C${esc(h.note)}\u201D</div>` : ""}</div></div>`;
+    }).join("")}
+    ${(() => {
+      const r = readStats2(b, readNo(b));
+      return `<div class="wish" style="grid-template-columns:auto minmax(0,1fr);border-bottom:0"><b style="color:var(--teal)">\u7B2C${readNo(b)}\u904D<br><span class="sub">Read #${readNo(b)}</span></b><div><div>${esc(b.readStart || r.first || "\u2014")} \u2192 ${b.status === "done" ? esc(b.finished || "\u2014") : "\u5728\u8BFB reading now"} \xB7 ${fmt(r.m)} \xB7 <span style="color:#d3a20a">${stars(b.rating)}</span></div>${b.note ? `<div class="sub">\u201C${esc(b.note)}\u201D</div>` : ""}</div></div>`;
+    })()}
+   </section>` : ""}
    <section class="card" style="margin-top:20px"><h2>\u6DFB\u52A0\u8BB0\u5F55 Log a session</h2>
    <form class="grid" id="adds"><label>\u65E5\u671F Date<input type="date" name="date" value="${today()}" required></label><label>\u5F00\u59CB Start<input type="time" name="start"></label><label>\u7ED3\u675F End<input type="time" name="end"></label><label>\u6216\u5206\u949F Or minutes<input type="number" name="min" min="1" max="1440" inputmode="numeric"></label><button class="pri">\u8BB0\u5F55 Save</button></form>
    <p class="sub" style="margin-top:6px">\u586B\u5F00\u59CB\u548C\u7ED3\u675F\u65F6\u95F4\u4F1A\u81EA\u52A8\u7B97\u65F6\u957F\uFF1B\u53EA\u77E5\u9053\u65F6\u957F\u4E5F\u53EF\u4EE5\u53EA\u586B\u5206\u949F\u3002Enter start and end to calculate the time, or just the minutes.</p>
    <h3 style="margin-top:20px">\u9605\u8BFB\u8BB0\u5F55 Sessions (${ss.length})</h3>
-   ${ss.length ? `<table><thead><tr><th>\u65E5\u671F Date</th><th>\u65F6\u95F4 Start\u2013End</th><th class="n">\u65F6\u957F Duration</th><th></th></tr></thead><tbody>${ss.map((s) => `<tr><td>${esc(s.date)}</td><td style="white-space:nowrap">${esc(span(s))}</td><td class="n">${fmt(s.min)}</td><td class="n"><button class="del" data-ds="${esc(s.id)}">\u5220\u9664 Delete</button></td></tr>`).join("")}</tbody></table>` : `<p class="empty">\u8FD8\u6CA1\u6709\u8BB0\u5F55 No sessions yet.</p>`}</section>`;
+   ${ss.length ? `<table><thead><tr><th>\u65E5\u671F Date</th>${(b.history || []).length ? "<th>\u904D Read</th>" : ""}<th>\u65F6\u95F4 Start\u2013End</th><th class="n">\u65F6\u957F Duration</th><th></th></tr></thead><tbody>${ss.map((s) => `<tr><td>${esc(s.date)}</td>${(b.history || []).length ? `<td>#${readOf2(b, s.date)}</td>` : ""}<td style="white-space:nowrap">${esc(span(s))}</td><td class="n">${fmt(s.min)}</td><td class="n"><button class="del" data-ds="${esc(s.id)}">\u5220\u9664 Delete</button></td></tr>`).join("")}</tbody></table>` : `<p class="empty">\u8FD8\u6CA1\u6709\u8BB0\u5F55 No sessions yet.</p>`}</section>`;
   }, dataView2 = function() {
     return `<section class="card" style="margin-top:20px"><h2>\u5907\u4EFD Backup</h2><p class="sub">\u6570\u636E\u53EA\u4FDD\u5B58\u5728\u8FD9\u4E2A\u6D4F\u89C8\u5668\u91CC\uFF0C\u8BF7\u5B9A\u671F\u5907\u4EFD\uFF1A\u70B9\u6309\u94AE\u540E\u590D\u5236\u6846\u91CC\u7684\u6587\u5B57\uFF0C\u53D1\u7ED9\u81EA\u5DF1\u6216\u5B58\u8D77\u6765\u3002<br>Your records live in this browser only. Back up regularly: tap the button, then copy the text in the box and keep it somewhere safe (e.g. email it to yourself).</p>
    <button class="pri" id="copy">\u663E\u793A\u5907\u4EFD Show backup</button>
@@ -290,8 +377,20 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
     $("#note").innerHTML = (S.sample ? `<div class="notice">\u8FD9\u662F\u793A\u4F8B\u6570\u636E This is sample data \u2014 \u6DFB\u52A0\u4F60\u7684\u7B2C\u4E00\u672C\u4E66\u540E\u4F1A\u81EA\u52A8\u6E05\u9664\u3002<button class="ghost" id="clr">\u73B0\u5728\u6E05\u9664 Clear now</button></div>` : "") + (!stored ? `<div class="notice">\u8FD9\u4E2A\u6D4F\u89C8\u5668\u4E0D\u80FD\u4FDD\u5B58\u6570\u636E This browser can't save data \u2014 records will be lost when you close it.</div>` : "");
     $("#view").innerHTML = r === "month" ? monthView2() : r === "books" ? booksView2() : r === "data" ? dataView2() : r.startsWith("book-") ? bookView2(r.slice(5)) : overview2();
     bind2();
+  }, readAgain2 = function(id) {
+    const bk = book(id);
+    if (!bk) return;
+    const r = readStats2(bk, readNo(bk));
+    (bk.history = bk.history || []).push({ started: bk.readStart || r.first || null, finished: bk.finished || today(), rating: bk.rating || 0, note: bk.note || "" });
+    bk.readStart = today();
+    bk.finished = void 0;
+    bk.rating = 0;
+    bk.note = "";
+    bk.status = "reading";
+    save2();
+    toast2("\u7B2C" + readNo(bk) + "\u904D\u5F00\u59CB Read #" + readNo(bk) + " started");
   }, bind2 = function() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v;
     (_a = $("#clr")) == null ? void 0 : _a.addEventListener("click", () => {
       clearSample2();
       save2({ keepSample: true });
@@ -360,6 +459,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
         location.hash = "#book-" + id2;
       }
       save2();
+      autoCover2(id2);
     });
     const id = route2().startsWith("book-") ? route2().slice(5) : null;
     (_j = $("#adds")) == null ? void 0 : _j.addEventListener("submit", (e) => {
@@ -421,11 +521,16 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       bk.status = "reading";
       save2();
     });
-    (_m = $("#fin")) == null ? void 0 : _m.addEventListener("change", (e) => {
+    (_m = $("#again")) == null ? void 0 : _m.addEventListener("click", () => readAgain2(id));
+    for (const x of document.querySelectorAll("[data-again]")) x.addEventListener("click", () => {
+      readAgain2(x.dataset.again);
+      location.hash = "#book-" + x.dataset.again;
+    });
+    (_n = $("#fin")) == null ? void 0 : _n.addEventListener("change", (e) => {
       book(id).finished = e.target.value;
       save2();
     });
-    (_n = $("#savenote")) == null ? void 0 : _n.addEventListener("click", () => {
+    (_o = $("#savenote")) == null ? void 0 : _o.addEventListener("click", () => {
       book(id).note = $("#refl").value.trim().slice(0, 400);
       save2();
       toast2("\u5DF2\u4FDD\u5B58 Saved");
@@ -438,7 +543,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       setTimeout(() => $("#refl").focus(), 300);
     }
     let armed = false;
-    (_o = $("#delb")) == null ? void 0 : _o.addEventListener("click", (e) => {
+    (_p = $("#delb")) == null ? void 0 : _p.addEventListener("click", (e) => {
       if (!armed) {
         armed = true;
         e.target.textContent = "\u518D\u70B9\u4E00\u6B21\u786E\u8BA4 Tap again to delete";
@@ -449,7 +554,30 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       location.hash = "#books";
       save2();
     });
-    (_p = $("#cov")) == null ? void 0 : _p.addEventListener("change", (e) => {
+    (_q = $("#rmcov")) == null ? void 0 : _q.addEventListener("click", () => {
+      book(id).cover = "";
+      save2();
+    });
+    (_r = $("#findcov")) == null ? void 0 : _r.addEventListener("click", () => {
+      const box = $("#covpick"), btn = $("#findcov");
+      btn.disabled = true;
+      btn.textContent = "\u641C\u7D22\u4E2D Searching\u2026";
+      findCovers2(book(id)).then((l) => {
+        btn.disabled = false;
+        btn.textContent = "\u5728\u7F51\u4E0A\u627E\u5C01\u9762 Find cover online";
+        if (!l.length) {
+          box.innerHTML = `<p class="sub">\u6CA1\u627E\u5230\u5C01\u9762\uFF0C\u53EF\u4EE5\u4E0A\u4F20\u56FE\u7247\u3002No cover found online \u2014 you can upload an image instead.</p>`;
+          return;
+        }
+        box.innerHTML = `<p class="sub" style="margin-top:10px">\u70B9\u4E00\u5F20\u9009\u4E3A\u5C01\u9762 Tap one to use it</p><div class="covpick">${l.map((u) => `<button data-u="${esc(u)}"><img alt="" src="${esc(u)}" onerror="this.parentNode.style.display='none'"></button>`).join("")}</div>`;
+        for (const x of box.querySelectorAll("button[data-u]")) x.addEventListener("click", () => {
+          book(id).cover = x.dataset.u;
+          save2();
+          toast2("\u5DF2\u6362\u5C01\u9762 Cover set");
+        });
+      });
+    });
+    (_s = $("#cov")) == null ? void 0 : _s.addEventListener("change", (e) => {
       const f = e.target.files[0];
       if (!f) return;
       const img = new Image();
@@ -464,7 +592,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       };
       img.src = URL.createObjectURL(f);
     });
-    (_q = $("#copy")) == null ? void 0 : _q.addEventListener("click", () => {
+    (_t = $("#copy")) == null ? void 0 : _t.addEventListener("click", () => {
       const t = $("#exp");
       t.style.display = "block";
       t.value = JSON.stringify(S);
@@ -476,7 +604,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       } catch (e) {
       }
     });
-    (_r = $("#doRestore")) == null ? void 0 : _r.addEventListener("click", () => {
+    (_u = $("#doRestore")) == null ? void 0 : _u.addEventListener("click", () => {
       try {
         const o = JSON.parse($("#restore").value);
         if (!Array.isArray(o.books) || !Array.isArray(o.sessions)) throw 0;
@@ -487,7 +615,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
         toast2("\u683C\u5F0F\u4E0D\u5BF9 Not a valid backup");
       }
     });
-    (_s = $("#csv")) == null ? void 0 : _s.addEventListener("change", (e) => {
+    (_v = $("#csv")) == null ? void 0 : _v.addEventListener("change", (e) => {
       const f = e.target.files[0];
       if (f) f.text().then(importCSV2);
     });
@@ -558,7 +686,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
     toast2(`\u5BFC\u5165 ${n} \u6761 Imported ${n} sessions`);
     save2();
   };
-  var toast = toast2, streak = streak2, save = save2, clearSample = clearSample2, cover = cover2, totals = totals2, calendar = calendar2, overview = overview2, todayList = todayList2, weekBars = weekBars2, shelfItem = shelfItem2, wishList = wishList2, monthView = monthView2, booksView = booksView2, bookView = bookView2, dataView = dataView2, route = route2, render = render2, bind = bind2, parseCSV = parseCSV2, importCSV = importCSV2;
+  var toast = toast2, streak = streak2, save = save2, clearSample = clearSample2, cover = cover2, getJSON = getJSON2, coverSearch = coverSearch2, findCovers = findCovers2, autoCover = autoCover2, readOf = readOf2, readStats = readStats2, totals = totals2, calendar = calendar2, overview = overview2, todayList = todayList2, weekBars = weekBars2, shelfItem = shelfItem2, wishList = wishList2, monthView = monthView2, booksView = booksView2, bookView = bookView2, dataView = dataView2, route = route2, render = render2, readAgain = readAgain2, bind = bind2, parseCSV = parseCSV2, importCSV = importCSV2;
   const TYPES = { article: ["\u8BBA\u6587 Article", "#8b5a2b", "acad"], abook: ["\u5B66\u672F\u4E66 Academic book", "#a8743a", "acad"], novel: ["\u5C0F\u8BF4 Novel", "#3e8e41", "fun"], magazine: ["\u6742\u5FD7 Magazine", "#c0567f", "fun"], nonfiction: ["\u975E\u865A\u6784 Nonfiction", "#3b7fc4", "fun"], other: ["\u5176\u4ED6 Other", "#2e6a6e", "fun"] };
   const GROUPS = { acad: ["\u5B66\u672F Academic", "#8b5a2b"], fun: ["\u4F11\u95F2 Leisure", "#3e8e41"] };
   const grpOf = (id) => {
@@ -575,7 +703,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
   };
   const split = (a, f) => `<span style="color:${GROUPS.acad[1]}">\u25CF \u5B66\u672F Academic ${fmt(a)}</span>\u3000<span style="color:${GROUPS.fun[1]}">\u25CF \u4F11\u95F2 Leisure ${fmt(f)}</span>`;
   const stack = (g, mx) => `<div class="stk" style="height:${(g.acad + g.fun) / mx * 100}%" title="\u5B66\u672F ${fmt(g.acad)} \xB7 \u4F11\u95F2 ${fmt(g.fun)}"><i style="flex:${g.fun};background:${GROUPS.fun[1]}"></i><i style="flex:${g.acad};background:${GROUPS.acad[1]}"></i></div>`;
-  const KEY = "readingRecords.v1";
+  const KEY = "readingRecords.test";
   let S = JSON.parse(document.getElementById("state").textContent);
   let stored = false;
   try {
@@ -618,10 +746,128 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
     return o;
   };
   const level = (m) => !m ? 0 : m < 15 ? 1 : m < 30 ? 2 : m < 60 ? 3 : 4;
+  const AUTO_COVER = { novel: 1, abook: 1, nonfiction: 1, other: 1 };
+  const readNo = (b) => (b.history || []).length + 1;
+  const readStarts = (b) => [null].concat((b.history || []).slice(1).map((h) => h.started)).concat((b.history || []).length ? [b.readStart || null] : []);
+  const doneReads = (b) => (b.history || []).length + (b.status === "done" ? 1 : 0);
+  const stars = (n) => n ? "\u2605".repeat(n) + "\u2606".repeat(5 - n) : "\u2606\u2606\u2606\u2606\u2606";
   addEventListener("hashchange", render2);
   render2();
 }
 
+</script>
+<script>
+(function(){
+
+var ART=[
+ ["阿尔勒的卧室","Vincent van Gogh","Bedroom in Arles, 1888","Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg"],
+ ["星月夜","Vincent van Gogh","The Starry Night, 1889","Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"],
+ ["神奈川冲浪里","Katsushika Hokusai","The Great Wave off Kanagawa, c. 1831","Tsunami_by_hokusai_19th_century.jpg"],
+ ["日出·印象","Claude Monet","Impression, Sunrise, 1872","Claude_Monet,_Impression,_soleil_levant.jpg"],
+ ["戴珍珠耳环的少女","Johannes Vermeer","Girl with a Pearl Earring, c. 1665","1665_Girl_with_a_Pearl_Earring.jpg"],
+ ["倒牛奶的女仆","Johannes Vermeer","The Milkmaid, c. 1658","Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg"],
+ ["盛开的杏花","Vincent van Gogh","Almond Blossom, 1890","Vincent_van_Gogh_-_Almond_blossom_-_Google_Art_Project.jpg"],
+ ["大碗岛的星期天下午","Georges Seurat","A Sunday on La Grande Jatte, 1884","Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg"],
+ ["雾海上的旅人","Caspar David Friedrich","Wanderer above the Sea of Fog, c. 1818","Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"],
+ ["撑阳伞的女人","Claude Monet","Woman with a Parasol, 1875","Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg"],
+ ["煎饼磨坊的舞会","Pierre-Auguste Renoir","Dance at Le Moulin de la Galette, 1876","Pierre-Auguste_Renoir,_Le_Moulin_de_la_Galette.jpg"],
+ ["吻","Gustav Klimt","The Kiss, 1908","Gustav_Klimt_016.jpg"],
+ ["夜间露天咖啡座","Vincent van Gogh","Café Terrace at Night, 1888","Van_Gogh_-_Terrasse_des_Cafés_an_der_Place_du_Forum_in_Arles_am_Abend1.jpeg"],
+ ["清明上河图（局部）","张择端 Zhang Zeduan","Along the River During the Qingming Festival (detail), 12th c.","Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg"],
+ ["溪山行旅图","范宽 Fan Kuan","Travelers among Mountains and Streams, c. 1000","Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg"],
+ ["睡莲","Claude Monet","Water Lilies, 1906","Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg"],
+ ["向日葵","Vincent van Gogh","Sunflowers, 1888","Vincent_Willem_van_Gogh_127.jpg"],
+ ["鸢尾花","Vincent van Gogh","Irises, 1889","Irises-Vincent_van_Gogh.jpg"]
+];
+var Q=[["学而时习之，不亦说乎？","To learn and practise it in due time — is that not a pleasure?","孔子《论语》 Confucius","reading"],["不要再争论好人应该是什么样子，去做一个好人。","Waste no more time arguing about what a good man should be. Be one.","马可·奥勒留 Marcus Aurelius",""],["温故而知新，可以为师矣。","Review the old to understand the new, and you may be a teacher.","孔子《论语》 Confucius",""],["你生活的幸福，取决于你思想的品质。","The happiness of your life depends upon the quality of your thoughts.","马可·奥勒留 Marcus Aurelius",""],["学而不思则罔，思而不学则殆。","Learning without thought is lost; thought without learning is perilous.","孔子 Confucius",""],["幸福的生活，所需甚少。","Very little is needed to make a happy life.","马可·奥勒留 Marcus Aurelius",""],["知之为知之，不知为不知，是知也。","To know what you know and admit what you do not: that is knowledge.","孔子《论语》 Confucius",""],["向内看。善的源泉在你心中。","Look within. Within is the fountain of good.","马可·奥勒留 Marcus Aurelius",""],["三人行，必有我师焉。","Walking with two others, I am sure to find a teacher.","孔子《论语》 Confucius","people road"],["最好的报复，是不要成为伤害你的那种人。","The best revenge is to be unlike him who performed the injury.","马可·奥勒留 Marcus Aurelius",""],["敏而好学，不耻下问。","Quick and eager to learn, and unashamed to ask those below.","孔子《论语》 Confucius",""],["失去不过是变化，而变化是自然的喜悦。","Loss is nothing else but change, and change is Nature's delight.","马可·奥勒留 Marcus Aurelius",""],["知之者不如好之者，好之者不如乐之者。","To know it is not as good as to love it; to love it, not as good as to delight in it.","孔子 Confucius",""],["灵魂会被它的思想所染色。","The soul becomes dyed with the colour of its thoughts.","马可·奥勒留 Marcus Aurelius",""],["吾日三省吾身。","Each day I examine myself on three counts.","曾子《论语》 Zengzi",""],["只关注当下。","Confine yourself to the present.","马可·奥勒留 Marcus Aurelius",""],["岁寒，然后知松柏之后凋也。","Only when the year turns cold do we see that pine and cypress are last to wither.","孔子《论语》 Confucius","winter tree"],["不去看邻人说什么、做什么的人，能省下多少时间。","How much time he gains who does not look to see what his neighbour says or does.","马可·奥勒留 Marcus Aurelius",""],["逝者如斯夫，不舍昼夜。","It flows on like this, never ceasing, day or night.","孔子《论语》 Confucius","water"],["我们常在想象中受苦，多于在现实中。","We suffer more often in imagination than in reality.","塞涅卡 Seneca",""],["己所不欲，勿施于人。","Do not do to others what you would not want for yourself.","孔子《论语》 Confucius",""],["不是生命太短，而是我们浪费了太多。","It is not that we have a short time to live, but that we waste a lot of it.","塞涅卡 Seneca",""],["工欲善其事，必先利其器。","A craftsman who wants to do good work must first sharpen his tools.","孔子《论语》 Confucius",""],["我们拖延之际，生命飞驰而过。","While we are postponing, life speeds by.","塞涅卡 Seneca","time"],["学如不及，犹恐失之。","Learn as if you could never catch up, and still fear losing what you have.","孔子《论语》 Confucius",""],["只要活着，就要不断学习如何生活。","As long as you live, keep learning how to live.","塞涅卡 Seneca",""],["默而识之，学而不厌，诲人不倦。","To remember in silence, to learn without tiring, to teach without weariness.","孔子《论语》 Confucius",""],["困难磨砺心智，正如劳作强健身体。","Difficulties strengthen the mind, as labour does the body.","塞涅卡 Seneca",""],["发愤忘食，乐以忘忧，不知老之将至。","So eager he forgets to eat, so joyful he forgets his cares, unaware that age is coming.","孔子《论语》 Confucius",""],["闲暇而不读书，如同死亡。","Leisure without study is death.","塞涅卡 Seneca","reading"],["见贤思齐焉，见不贤而内自省也。","Seeing the worthy, think of equalling them; seeing the unworthy, look within.","孔子《论语》 Confucius",""],["书不在多，而在好。","It does not matter how many books you have, but how good they are.","塞涅卡 Seneca","reading"],["君子欲讷于言而敏于行。","The gentleman wishes to be slow in speech and quick in action.","孔子《论语》 Confucius",""],["在少数大家的作品中流连，并消化它们。","Linger among a limited number of master thinkers, and digest their works.","塞涅卡 Seneca",""],["不患人之不己知，患不知人也。","Do not worry that others do not know you; worry that you do not know them.","孔子《论语》 Confucius",""],["立刻开始生活，把每一天当作一次独立的生命。","Begin at once to live, and count each separate day as a separate life.","塞涅卡 Seneca","time"],["譬如为山，未成一篑，止，吾止也。","Like building a hill: if I stop one basket short, it is I who stopped.","孔子《论语》 Confucius",""],["除了时间，没有什么真正属于我们。","Nothing is ours except time.","塞涅卡 Seneca",""],["古之学者为己，今之学者为人。","Scholars of old learned for themselves; scholars today learn for others.","孔子《论语》 Confucius",""],["不知驶向哪个港口的人，任何风都不是顺风。","If a man knows not to which port he sails, no wind is favourable.","塞涅卡 Seneca","sea"],["博学而笃志，切问而近思。","Learn widely and hold firm to your aim; ask closely and think about what is near.","子夏《论语》 Zixia",""],["我们教别人的时候，也在学习。","While we teach, we learn.","塞涅卡 Seneca",""],["知者乐水，仁者乐山。","The wise delight in water; the humane delight in mountains.","孔子《论语》 Confucius","water mountain"],["先告诉自己你想成为怎样的人，然后去做你该做的事。","First say to yourself what you would be; and then do what you have to do.","爱比克泰德 Epictetus",""],["欲速则不达，见小利则大事不成。","Haste does not get you there; chase small gains and great things go undone.","孔子《论语》 Confucius",""],["使人烦恼的不是事物本身，而是人们对事物的看法。","Men are disturbed not by things, but by the views which they take of things.","爱比克泰德 Epictetus",""],["人无远虑，必有近忧。","Without thought for the distant, there will be trouble near at hand.","孔子《论语》 Confucius",""],["不能主宰自己的人，没有自由。","No man is free who is not master of himself.","爱比克泰德 Epictetus",""],["不愤不启，不悱不发。","I do not open the way for one who is not eager, nor help one not struggling to speak.","孔子《论语》 Confucius",""],["想要进步，就要甘于被人看作愚笨。","If you want to improve, be content to be thought foolish and stupid.","爱比克泰德 Epictetus",""],["朝闻道，夕死可矣。","Hearing the Way in the morning, one could die content in the evening.","孔子《论语》 Confucius",""],["人无法学会他自以为已经懂得的东西。","It is impossible for a man to learn what he thinks he already knows.","爱比克泰德 Epictetus",""],["知者不惑，仁者不忧，勇者不惧。","The wise are not perplexed, the humane not anxious, the brave not afraid.","孔子《论语》 Confucius",""],["我们有两只耳朵、一张嘴，是为了多听少说。","We have two ears and one mouth, so that we may listen more and speak less.","芝诺 Zeno of Citium",""],["君子和而不同。","The gentleman seeks harmony, not sameness.","孔子《论语》 Confucius",""],["未经审视的人生不值得过。","The unexamined life is not worth living.","苏格拉底 Socrates",""],["有朋自远方来，不亦乐乎？","To have friends come from afar — is that not a joy?","孔子《论语》 Confucius","people"],["哲学始于惊奇。","Philosophy begins in wonder.","柏拉图 Plato",""],["后生可畏。","The young are to be held in awe.","孔子《论语》 Confucius",""],["求知是人类的本性。","All men by nature desire to know.","亚里士多德 Aristotle",""],["千里之行，始于足下。","A journey of a thousand li begins beneath your feet.","老子 Laozi","road"],["教育的根是苦的，果实却是甜的。","The roots of education are bitter, but the fruit is sweet.","亚里士多德 Aristotle",""],["知人者智，自知者明。","To know others is wisdom; to know oneself is clarity.","老子《道德经》 Laozi",""],["一只燕子成不了夏天。","One swallow does not make a summer.","亚里士多德 Aristotle","bird"],["上善若水。水善利万物而不争。","The highest good is like water: it benefits all things and does not contend.","老子《道德经》 Laozi","water"],["人不能两次踏进同一条河流。","No one steps into the same river twice.","赫拉克利特 Heraclitus","water"],["大器晚成，大音希声。","Great vessels are finished late; great music has the faintest sound.","老子《道德经》 Laozi",""],["性格即命运。","Character is destiny.","赫拉克利特 Heraclitus",""],["合抱之木，生于毫末；九层之台，起于累土。","A tree you can barely embrace grows from a tiny shoot; a nine-storey terrace rises from heaped earth.","老子《道德经》 Laozi","tree"],["心灵不是一个需要填满的容器，而是一把需要点燃的火。","The mind is not a vessel to be filled, but a fire to be kindled.","普鲁塔克 Plutarch","work"],["知足不辱，知止不殆。","Know contentment and avoid disgrace; know when to stop and avoid danger.","老子《道德经》 Laozi",""],["如果你有一座花园和一间图书馆，你就拥有了所需的一切。","If you have a garden and a library, you have everything you need.","西塞罗 Cicero","garden reading"],["天下难事，必作于易；天下大事，必作于细。","Hard things must be done while they are easy; great things must be done through the small.","老子《道德经》 Laozi",""],["感恩不仅是最伟大的美德，也是一切美德之母。","Gratitude is not only the greatest of virtues, but the parent of all the others.","西塞罗 Cicero",""],["胜人者有力，自胜者强。","To overcome others is force; to overcome oneself is strength.","老子《道德经》 Laozi",""],["抓住今天。","Seize the day.","贺拉斯 Horace",""],["为学日益，为道日损。","In learning, each day something is added; in the Way, each day something is let go.","老子《道德经》 Laozi",""],["良好的开端是成功的一半。","He who has begun has half done.","贺拉斯 Horace",""],["信言不美，美言不信。","True words are not beautiful; beautiful words are not true.","老子《道德经》 Laozi",""],["敢于运用你的智慧。","Dare to be wise.","贺拉斯 Horace",""],["致虚极，守静笃。","Reach the utmost emptiness; hold firmly to stillness.","老子《道德经》 Laozi",""],["滴水穿石。","Dripping water hollows out stone.","奥维德 Ovid","water"],["曲则全，枉则直。","Bend and be whole; be crooked and become straight.","老子《道德经》 Laozi",""],["命运眷顾勇者。","Fortune favours the bold.","维吉尔 Virgil",""],["少则得，多则惑。","Have little and gain; have much and be confused.","老子《道德经》 Laozi",""],["我们的一切，都是我们思想的结果。","All that we are is the result of what we have thought.","《法句经》 Dhammapada",""],["天下莫柔弱于水，而攻坚强者莫之能胜。","Nothing is softer than water, yet nothing surpasses it in wearing down the hard.","老子《道德经》 Laozi","water"],["想想你们的来历：你们生来不是为了像野兽般活着，而是为了追求美德与知识。","Consider your origin: you were not made to live like brutes, but to follow virtue and knowledge.","但丁 Dante",""],["慎终如始，则无败事。","Be as careful at the end as at the beginning, and nothing will fail.","老子《道德经》 Laozi",""],["我四处寻找安宁，唯在一个小角落、一本小书里找到。","I have sought rest everywhere, and found it nowhere except in a little corner with a little book.","托马斯·肯皮斯 Thomas à Kempis","reading home"],["见素抱朴，少私寡欲。","Show plainness, embrace simplicity; less self, fewer desires.","老子《道德经》 Laozi",""],["书是不用戒尺教导我们的老师。","Books are masters who instruct us without rods.","理查德·德·伯里 Richard de Bury","reading"],["吾生也有涯，而知也无涯。","My life has a limit, but knowledge has none.","庄子 Zhuangzi",""],["我一有点钱就买书，剩下的才买食物和衣服。","When I get a little money I buy books; if any is left, I buy food and clothes.","伊拉斯谟 Erasmus","reading"],["井蛙不可以语于海者，拘于虚也。","You cannot talk of the sea to a frog in a well; it is bound by where it lives.","庄子 Zhuangzi","sea water"],["我知道什么？","What do I know?","蒙田 Montaigne",""],["君子之交淡若水。","The friendship of gentlemen is plain as water.","庄子 Zhuangzi","people water"],["世上最重要的事，是懂得如何属于自己。","The greatest thing in the world is to know how to belong to oneself.","蒙田 Montaigne",""],["天地有大美而不言。","Heaven and earth hold great beauty, yet say nothing.","庄子 Zhuangzi","landscape sky"],["我引用别人，只是为了更好地表达自己。","I quote others only the better to express myself.","蒙田 Montaigne",""],["水之积也不厚，则其负大舟也无力。","If the water is not deep, it has no strength to carry a great boat.","庄子 Zhuangzi","water sea"],["害怕受苦的人，已经在受他所怕的苦。","He who fears he shall suffer, already suffers what he fears.","蒙田 Montaigne",""],["人皆知有用之用，而莫知无用之用也。","Everyone knows the use of the useful; no one knows the use of the useless.","庄子 Zhuangzi",""],["读书使人充实，讨论使人敏捷，写作使人精确。","Reading maketh a full man; conference a ready man; and writing an exact man.","培根 Francis Bacon","reading"],["至人之用心若镜。","The perfected person uses the mind like a mirror.","庄子 Zhuangzi",""],["有些书浅尝即可，有些书可以吞下，少数书则要细嚼慢咽。","Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.","培根 Francis Bacon","reading food"],["人生天地之间，若白驹之过隙，忽然而已。","Life between heaven and earth is like a white colt glimpsed through a crack — suddenly gone.","庄子 Zhuangzi","horse"],["知识就是力量。","Knowledge is power.","培根 Francis Bacon",""],["尽信书，则不如无书。","To believe everything in books is worse than having no books.","孟子 Mencius","reading"],["读书不是为了反驳，也不是为了轻信，而是为了权衡与思考。","Read not to contradict nor to believe, but to weigh and consider.","培根 Francis Bacon","reading"],["穷则独善其身，达则兼善天下。","In hardship, perfect yourself; in success, do good for the world as well.","孟子 Mencius",""],["读史使人明智，读诗使人灵秀，数学使人周密。","Histories make men wise; poets witty; the mathematics subtle.","培根 Francis Bacon",""],["生于忧患，死于安乐。","We live through hardship and perish in ease.","孟子 Mencius",""],["我思故我在。","I think, therefore I am.","笛卡尔 Descartes",""],["富贵不能淫，贫贱不能移，威武不能屈。","Wealth cannot corrupt him, poverty cannot move him, force cannot bend him.","孟子 Mencius",""],["读一切好书，就像和过去几个世纪最杰出的人谈话。","Reading good books is like conversation with the finest people of past centuries.","笛卡尔 Descartes","reading people"],["学问之道无他，求其放心而已矣。","The way of learning is nothing else: just to seek the heart that has strayed.","孟子 Mencius",""],["心有其理，理性无从知晓。","The heart has its reasons which reason knows nothing of.","帕斯卡尔 Pascal",""],["人有不为也，而后可以有为。","Only when there are things one will not do can one do something.","孟子 Mencius",""],["人只是一根苇草，自然界最脆弱的东西；但他是一根能思想的苇草。","Man is but a reed, the most feeble thing in nature; but he is a thinking reed.","帕斯卡尔 Pascal","water landscape"],["不积跬步，无以至千里。","Without small steps, there is no going a thousand li.","荀子 Xunzi",""],["这封信写得比平时长，因为我没有时间把它写短。","I have made this letter longer than usual, because I lacked the time to make it short.","帕斯卡尔 Pascal","reading"],["学不可以已。青，取之于蓝，而青于蓝。","Learning must never stop. Blue comes from the indigo plant, yet is bluer than it.","荀子《劝学》 Xunzi",""],["如果说我看得更远，那是因为我站在巨人的肩膀上。","If I have seen further, it is by standing on the shoulders of giants.","牛顿 Isaac Newton",""],["锲而舍之，朽木不折；锲而不舍，金石可镂。","Carve and give up, and rotten wood won't break; carve without stopping, and metal and stone can be engraved.","荀子《劝学》 Xunzi","work"],["一切卓越的东西，都既难得又稀少。","All things excellent are as difficult as they are rare.","斯宾诺莎 Spinoza",""],["吾尝终日而思矣，不如须臾之所学也。","I once spent a whole day thinking; it was worth less than a moment of study.","荀子《劝学》 Xunzi",""],["读书只为头脑提供知识的材料；是思考使我们读到的东西成为自己的。","Reading furnishes the mind only with materials of knowledge; it is thinking makes what we read ours.","洛克 John Locke","reading"],["不登高山，不知天之高也。","Unless you climb a high mountain, you do not know how high the sky is.","荀子《劝学》 Xunzi","mountain sky"],["读书之于心智，如同运动之于身体。","Reading is to the mind what exercise is to the body.","斯蒂尔 Richard Steele","reading"],["骐骥一跃，不能十步；驽马十驾，功在不舍。","A fine steed cannot leap ten paces; a slow horse goes far in ten days, because it does not give up.","荀子《劝学》 Xunzi","horse road"],["我从未有过一小时的阅读不能缓解的烦恼。","I have never known any distress that an hour's reading did not relieve.","孟德斯鸠 Montesquieu","reading"],["君子博学而日参省乎己，则知明而行无过矣。","The gentleman learns widely and examines himself daily; then his understanding is clear and his conduct sound.","荀子《劝学》 Xunzi",""],["我们必须耕种自己的园地。","We must cultivate our garden.","伏尔泰 Voltaire","garden work"],["闻之不若见之，见之不若知之，知之不若行之。","Hearing is not as good as seeing, seeing not as good as knowing, knowing not as good as doing.","荀子 Xunzi",""],["至善是善的敌人。","The best is the enemy of the good.","伏尔泰 Voltaire",""],["博学之，审问之，慎思之，明辨之，笃行之。","Study widely, question closely, think carefully, judge clearly, act faithfully.","《中庸》 Doctrine of the Mean",""],["真正的记忆术，是专注的艺术。","The true art of memory is the art of attention.","塞缪尔·约翰逊 Samuel Johnson",""],["凡事豫则立，不豫则废。","Everything prepared will stand; unprepared, it fails.","《中庸》 Doctrine of the Mean",""],["人应当随兴而读。","A man ought to read just as inclination leads him.","塞缪尔·约翰逊 Samuel Johnson","reading"],["玉不琢，不成器；人不学，不知道。","Uncut jade becomes no vessel; a person who does not learn does not know the Way.","《礼记·学记》 Book of Rites","work"],["不费力写出的东西，读来一般也没有乐趣。","What is written without effort is in general read without pleasure.","塞缪尔·约翰逊 Samuel Johnson","reading"],["学然后知不足，教然后知困。","Learning shows us what we lack; teaching shows us where we struggle.","《礼记·学记》 Book of Rites",""],["知识有两种：自己懂得的，和知道去哪里查到的。","Knowledge is of two kinds: we know a subject ourselves, or we know where we can find information upon it.","塞缪尔·约翰逊 Samuel Johnson",""],["教学相长。","Teaching and learning help each other grow.","《礼记·学记》 Book of Rites","people reading"],["要么写值得读的东西，要么做值得写的事。","Either write something worth reading or do something worth writing.","富兰克林 Benjamin Franklin","reading"],["独学而无友，则孤陋而寡闻。","Learning alone without friends leaves one narrow and ill-informed.","《礼记·学记》 Book of Rites","people reading"],["失去的时间永远找不回来。","Lost time is never found again.","富兰克林 Benjamin Franklin",""],["苟日新，日日新，又日新。","If you can renew yourself one day, renew yourself daily, and again each day.","《大学》 Great Learning",""],["做得好胜过说得好。","Well done is better than well said.","富兰克林 Benjamin Franklin",""],["物有本末，事有终始。知所先后，则近道矣。","Things have roots and branches, affairs ends and beginnings; know what comes first and you are near the Way.","《大学》 Great Learning",""],["你热爱生命吗？那就别浪费时间，因为时间是构成生命的材料。","Dost thou love life? Then do not squander time, for that's the stuff life is made of.","富兰克林 Benjamin Franklin",""],["天行健，君子以自强不息。","Heaven moves with vigour; so the noble person strives without ceasing.","《周易》 Book of Changes",""],["凡事值得做，就值得做好。","Whatever is worth doing at all is worth doing well.","切斯特菲尔德 Lord Chesterfield",""],["地势坤，君子以厚德载物。","The earth is receptive; so the noble person carries all things with broad virtue.","《周易》 Book of Changes",""],["要懂得时间的真正价值，抓住并享受每一刻。","Know the true value of time; snatch, seize, and enjoy every moment of it.","切斯特菲尔德 Lord Chesterfield",""],["他山之石，可以攻玉。","Stones from other hills can polish jade.","《诗经》 Book of Songs","mountain"],["我对阅读那早年就有、不可战胜的爱，我不愿拿它去换印度的宝藏。","My early and invincible love of reading I would not exchange for the treasures of India.","吉本 Edward Gibbon","reading"],["如切如磋，如琢如磨。","As if cut and filed, as if carved and polished.","《诗经》 Book of Songs","work"],["有两样东西，我越思索越感到敬畏：头顶的星空和心中的道德律。","Two things fill the mind with ever-increasing awe: the starry heavens above me and the moral law within me.","康德 Immanuel Kant","night sky"],["靡不有初，鲜克有终。","All things have a beginning; few see it through to the end.","《诗经》 Book of Songs",""],["要有勇气运用你自己的理智！","Have courage to use your own understanding!","康德 Immanuel Kant",""],["高山仰止，景行行止。","A high mountain we look up to; a great road we follow.","《诗经》 Book of Songs","mountain road"],["不懂外语的人，对自己的母语也一无所知。","Those who know no foreign language know nothing of their own.","歌德 Goethe",""],["蒹葭苍苍，白露为霜。所谓伊人，在水一方。","The reeds are grey-green, white dew has turned to frost; the one I seek is across the water.","《诗经》 Book of Songs","water autumn people"],["人每天至少应该听一首小曲，读一首好诗，看一幅好画，如果可能，再说几句有道理的话。","Every day one should at least hear a little song, read a good poem, see a fine picture, and if possible speak a few sensible words.","歌德 Goethe","beauty music reading"],["昔我往矣，杨柳依依；今我来思，雨雪霏霏。","When I set out, the willows swayed; now I return, the snow falls thick.","《诗经》 Book of Songs","winter tree road"],["如果买书的同时也能买到读书的时间，买书就是件好事。","Buying books would be a good thing if one could also buy the time to read them.","叔本华 Schopenhauer","reading"],["投我以木桃，报之以琼瑶。","You gave me a quince; I return a piece of fine jade.","《诗经》 Book of Songs","people fruit"],["人才击中别人击不中的靶子，天才击中别人看不见的靶子。","Talent hits a target no one else can hit; genius hits a target no one else can see.","叔本华 Schopenhauer",""],["路漫漫其修远兮，吾将上下而求索。","The road ahead is long and far; I will search high and low.","屈原 Qu Yuan","road"],["知道为什么而活的人，几乎能忍受任何一种生活。","He who has a why to live can bear almost any how.","尼采 Nietzsche",""],["亦余心之所善兮，虽九死其犹未悔。","For what my heart holds good, though I die nine times I will not regret it.","屈原《离骚》 Qu Yuan",""],["没有音乐，生活将是一个错误。","Without music, life would be a mistake.","尼采 Nietzsche","music"],["桃李不言，下自成蹊。","Peach and plum trees do not speak, yet paths form beneath them.","司马迁《史记》 Sima Qian","tree spring flower"],["生活只能向后理解，却必须向前度过。","Life can only be understood backwards; but it must be lived forwards.","克尔凯郭尔 Kierkegaard",""],["前事之不忘，后事之师。","Past events remembered are a teacher for those to come.","《战国策》 Strategies of the Warring States",""],["智慧的艺术，在于知道该忽略什么。","The art of being wise is the art of knowing what to overlook.","威廉·詹姆斯 William James",""],["行百里者半九十。","For one walking a hundred li, ninety is only halfway.","《战国策》 Strategies of the Warring States","road"],["世上本无好坏，思想使然。","There is nothing either good or bad, but thinking makes it so.","莎士比亚 Shakespeare",""],["失之东隅，收之桑榆。","Lost at sunrise, regained at sunset.","《后汉书》 Book of the Later Han","sky"],["我们知道自己是什么，却不知道自己可能成为什么。","We know what we are, but know not what we may be.","莎士比亚 Shakespeare",""],["有志者事竟成。","Where there is a will, the thing gets done.","《后汉书》 Book of the Later Han",""],["简洁是智慧的灵魂。","Brevity is the soul of wit.","莎士比亚 Shakespeare",""],["人生在勤，不索何获。","Life depends on diligence; without seeking, what can be gained?","张衡 Zhang Heng",""],["凡是过往，皆为序章。","What's past is prologue.","莎士比亚 Shakespeare",""],["书犹药也，善读之可以医愚。","Books are like medicine; read well, they can cure foolishness.","刘向 Liu Xiang","reading"],["我的书房就是一个足够大的公国。","My library was dukedom large enough.","莎士比亚 Shakespeare","reading home"],["少而好学，如日出之阳；壮而好学，如日中之光；老而好学，如秉烛之明。","Love learning when young: the rising sun. In your prime: the noon light. When old: the glow of a candle.","刘向《说苑》 Liu Xiang",""],["爱所有人，信少数人，不负任何人。","Love all, trust a few, do wrong to none.","莎士比亚 Shakespeare","people"],["读书百遍，其义自见。","Read a book a hundred times and its meaning shows itself.","董遇 Dong Yu","reading"],["全世界是一个舞台。","All the world's a stage.","莎士比亚 Shakespeare","people city"],["非学无以广才，非志无以成学。","Without learning, no way to widen talent; without resolve, no way to complete learning.","诸葛亮《诫子书》 Zhuge Liang",""],["没有人是一座孤岛。","No man is an island.","约翰·多恩 John Donne","sea people"],["非淡泊无以明志，非宁静无以致远。","Without simplicity, no clear aim; without calm, no reaching far.","诸葛亮《诫子书》 Zhuge Liang","landscape"],["心是它自己的居所，能把地狱变成天堂，把天堂变成地狱。","The mind is its own place, and in itself can make a heaven of hell, a hell of heaven.","弥尔顿 John Milton",""],["静以修身，俭以养德。","Cultivate yourself through calm; nourish virtue through frugality.","诸葛亮《诫子书》 Zhuge Liang",""],["一本好书，是一位大师精神的宝贵血液。","A good book is the precious life-blood of a master spirit.","弥尔顿 John Milton","reading"],["少壮不努力，老大徒伤悲。","If you do not strive while young, you will grieve in vain when old.","汉乐府《长歌行》 Han ballad","time"],["一知半解是危险的。","A little learning is a dangerous thing.","蒲柏 Alexander Pope",""],["盛年不重来，一日难再晨。及时当勉励，岁月不待人。","Youth does not come twice; a day has one morning. Strive while you can — the years wait for no one.","陶渊明 Tao Yuanming","time"],["犯错是人之常情，宽恕是神之美德。","To err is human, to forgive divine.","蒲柏 Alexander Pope",""],["好读书，不求甚解；每有会意，便欣然忘食。","He loved to read without straining for exact meanings; whenever something clicked, he forgot to eat for joy.","陶渊明 Tao Yuanming","reading"],["希望在人心中永不枯竭。","Hope springs eternal in the human breast.","蒲柏 Alexander Pope",""],["奇文共欣赏，疑义相与析。","Fine writing we enjoy together; puzzling meanings we work out together.","陶渊明 Tao Yuanming","reading people"],["一沙一世界，一花一天堂。","To see a World in a Grain of Sand, and a Heaven in a Wild Flower.","威廉·布莱克 William Blake","flower landscape"],["采菊东篱下，悠然见南山。","Picking chrysanthemums by the eastern fence, I see the southern hills at ease.","陶渊明 Tao Yuanming","flower autumn garden mountain"],["人与山相遇，便成大事。","Great things are done when men and mountains meet.","威廉·布莱克 William Blake","mountain"],["此中有真意，欲辨已忘言。","There is a true meaning in this; wanting to explain it, I have forgotten the words.","陶渊明 Tao Yuanming","landscape"],["孩子是成人之父。","The child is father of the man.","华兹华斯 Wordsworth",""],["落霞与孤鹜齐飞，秋水共长天一色。","Sunset clouds fly with a lone wild duck; autumn water shares one colour with the endless sky.","王勃 Wang Bo","sky water bird autumn"],["美的事物是永恒的喜悦。","A thing of beauty is a joy for ever.","济慈 John Keats","beauty flower"],["穷且益坚，不坠青云之志。","Poor, yet all the firmer, never dropping one's lofty aims.","王勃 Wang Bo",""],["美即是真，真即是美。","Beauty is truth, truth beauty.","济慈 John Keats","beauty"],["海内存知己，天涯若比邻。","With a true friend within the four seas, the ends of the earth are next door.","王勃 Wang Bo","people road"],["冬天来了，春天还会远吗？","If Winter comes, can Spring be far behind?","雪莱 Shelley","winter spring"],["长风破浪会有时，直挂云帆济沧海。","A day will come to ride the wind and waves, and sail across the sea.","李白 Li Bai","sea"],["奋斗，探索，寻找，永不屈服。","To strive, to seek, to find, and not to yield.","丁尼生 Tennyson",""],["天生我材必有用。","Heaven gave me talent; it must have a use.","李白 Li Bai",""],["人的追求应当超出他所能及，否则要天堂何用？","A man's reach should exceed his grasp, or what's a heaven for?","勃朗宁 Robert Browning",""],["举头望明月，低头思故乡。","Raising my head I see the bright moon; lowering it, I think of home.","李白 Li Bai","night home"],["与我一同老去吧！最好的还在后头。","Grow old along with me! The best is yet to be.","勃朗宁 Robert Browning","people"],["读书破万卷，下笔如有神。","Read ten thousand scrolls through, and your brush moves as if inspired.","杜甫 Du Fu","reading"],["每个人的生命中都会有雨。","Into each life some rain must fall.","朗费罗 Longfellow","water"],["会当凌绝顶，一览众山小。","One day I will stand on the summit and see all the mountains small.","杜甫 Du Fu","mountain"],["伟人所达到的高度，不是一跃而就；他们在同伴熟睡时，于夜里奋力攀登。","The heights by great men reached and kept were not attained by sudden flight, but they, while their companions slept, were toiling upward in the night.","朗费罗 Longfellow","night mountain"],["随风潜入夜，润物细无声。","It slips into the night on the wind, moistening all things softly, without a sound.","杜甫 Du Fu","night water spring"],["当今真正的大学，是一批藏书。","The true University of these days is a collection of books.","卡莱尔 Thomas Carlyle","reading"],["行到水穷处，坐看云起时。","Walk to where the stream runs out; sit and watch the clouds rise.","王维 Wang Wei","water sky mountain"],["所有的书可以分为两类：一时之书和永恒之书。","All books are divisible into two classes: the books of the hour, and the books of all time.","罗斯金 John Ruskin","reading"],["空山新雨后，天气晚来秋。","In the empty hills after fresh rain, the evening air turns to autumn.","王维 Wang Wei","mountain water autumn"],["敢于浪费一小时的人，还没有发现生命的价值。","A man who dares to waste one hour of time has not discovered the value of life.","达尔文 Charles Darwin",""],["明月松间照，清泉石上流。","The bright moon shines between the pines; a clear spring runs over the stones.","王维 Wang Wei","night tree water"],["书是世界的珍宝，是世代与各民族应得的遗产。","Books are the treasured wealth of the world and the fit inheritance of generations and nations.","梭罗 Thoreau","reading"],["欲穷千里目，更上一层楼。","To see a thousand li further, climb one more storey.","王之涣 Wang Zhihuan","landscape city"],["先读最好的书，否则你可能根本没有机会读它们。","Read the best books first, or you may not have a chance to read them at all.","梭罗 Thoreau","reading"],["春眠不觉晓，处处闻啼鸟。","Sleeping in spring, I miss the dawn; everywhere I hear birds singing.","孟浩然 Meng Haoran","spring bird"],["我到林中去，因为我希望从容地生活。","I went to the woods because I wished to live deliberately.","梭罗 Thoreau","tree landscape"],["晴川历历汉阳树，芳草萋萋鹦鹉洲。","Across the clear river, the trees of Hanyang stand distinct; sweet grass grows thick on Parrot Isle.","崔颢 Cui Hao","water city tree"],["我们的生活消耗在琐碎之中。简化，简化。","Our life is frittered away by detail. Simplify, simplify.","梭罗 Thoreau",""],["莫愁前路无知己，天下谁人不识君。","Don't worry there are no friends on the road ahead; who in the world does not know you?","高适 Gao Shi","people road"],["多少人从读一本书开始，开启了人生的新纪元。","How many a man has dated a new era in his life from the reading of a book.","梭罗 Thoreau","reading"],["野火烧不尽，春风吹又生。","Wildfire cannot burn it all; the spring wind brings it back to life.","白居易 Bai Juyi","spring landscape"],["天堂在我们头顶，也在我们脚下。","Heaven is under our feet as well as over our heads.","梭罗 Thoreau","sky landscape"],["沉舟侧畔千帆过，病树前头万木春。","Past the sunken boat a thousand sails go by; beyond the sick tree, ten thousand trees are in spring.","刘禹锡 Liu Yuxi","sea water tree spring"],["读书应当像写书时一样审慎、从容。","Books must be read as deliberately and reservedly as they were written.","梭罗 Thoreau","reading"],["山不在高，有仙则名。","A hill need not be high; with an immortal, it is famous.","刘禹锡《陋室铭》 Liu Yuxi","mountain"],["与其要爱、要钱、要名，不如给我真理。","Rather than love, than money, than fame, give me truth.","梭罗 Thoreau",""],["谈笑有鸿儒，往来无白丁。","Talking and laughing with great scholars; no unlettered callers come and go.","刘禹锡《陋室铭》 Liu Yuxi","people reading"],["岁月教给我们许多日子不知道的东西。","The years teach much which the days never know.","爱默生 Emerson",""],["莫道桑榆晚，为霞尚满天。","Don't say the day is late; the evening clouds still fill the sky.","刘禹锡 Liu Yuxi","sky"],["每个艺术家起初都是业余者。","Every artist was first an amateur.","爱默生 Emerson",""],["自古逢秋悲寂寥，我言秋日胜春朝。","Since ancient times autumn has meant sorrow; I say an autumn day beats a spring morning.","刘禹锡 Liu Yuxi","autumn"],["每天结束了，就让它结束。","Finish every day and be done with it.","爱默生 Emerson",""],["东边日出西边雨，道是无晴却有晴。","Sunrise in the east, rain in the west — you'd say no sun, and yet there is.","刘禹锡 Liu Yuxi","water sky"],["相信你自己：每颗心都随这根铁弦震颤。","Trust thyself: every heart vibrates to that iron string.","爱默生 Emerson",""],["师者，所以传道受业解惑也。","A teacher is one who passes on the Way, imparts learning and resolves doubts.","韩愈《师说》 Han Yu",""],["没有热情，就成就不了任何伟大的事。","Nothing great was ever achieved without enthusiasm.","爱默生 Emerson",""],["闻道有先后，术业有专攻。","Some hear the Way sooner, some later; each art has its specialists.","韩愈《师说》 Han Yu",""],["好读者成就好书。","'Tis the good reader that makes the good book.","爱默生 Emerson","reading"],["弟子不必不如师，师不必贤于弟子。","Students need not be lesser than teachers, nor teachers wiser than students.","韩愈《师说》 Han Yu",""],["我们总在准备生活，却从未真正生活。","We are always getting ready to live, but never living.","爱默生 Emerson",""],["业精于勤，荒于嬉；行成于思，毁于随。","Skill grows with diligence and withers with play; deeds succeed through thought and fail through carelessness.","韩愈 Han Yu",""],["希望是长着羽毛的东西，栖息在灵魂里。","Hope is the thing with feathers that perches in the soul.","艾米莉·狄金森 Emily Dickinson","bird"],["春蚕到死丝方尽。","The spring silkworm spins its silk until it dies.","李商隐 Li Shangyin","work"],["没有一艘船能像一本书，带我们去远方。","There is no frigate like a book to take us lands away.","艾米莉·狄金森 Emily Dickinson","sea reading"],["夕阳无限好，只是近黄昏。","The setting sun is endlessly lovely — only, it is near dusk.","李商隐 Li Shangyin","sky"],["永远由无数个现在组成。","Forever is composed of nows.","艾米莉·狄金森 Emily Dickinson",""],["停车坐爱枫林晚，霜叶红于二月花。","I stop the carriage, loving the maple wood at dusk; frosted leaves are redder than February flowers.","杜牧 Du Mu","autumn tree road"],["活着如此令人惊奇，几乎没有余暇做别的事。","To live is so startling it leaves little time for anything else.","艾米莉·狄金森 Emily Dickinson",""],["采得百花成蜜后，为谁辛苦为谁甜？","After gathering a hundred flowers into honey, for whom the toil, for whom the sweetness?","罗隐 Luo Yin","flower work"],["大脑比天空更宽广。","The brain is wider than the sky.","艾米莉·狄金森 Emily Dickinson",""],["先天下之忧而忧，后天下之乐而乐。","Worry before the world worries; rejoice after the world rejoices.","范仲淹 Fan Zhongyan",""],["不知黎明何时来，我打开每一扇门。","Not knowing when the dawn will come, I open every door.","艾米莉·狄金森 Emily Dickinson","home sky"],["不以物喜，不以己悲。","Not elated by things, not saddened by one's own lot.","范仲淹 Fan Zhongyan",""],["重新审视你被告知的一切，摒弃一切侮辱你灵魂的东西。","Re-examine all you have been told; dismiss whatever insults your own soul.","惠特曼 Walt Whitman",""],["醉翁之意不在酒，在乎山水之间也。","The old drunkard's heart is not in the wine, but in the hills and streams.","欧阳修 Ouyang Xiu","landscape mountain water"],["我辽阔博大，我包罗万象。","I am large, I contain multitudes.","惠特曼 Walt Whitman",""],["出淤泥而不染，濯清涟而不妖。","It rises from the mud unstained, washed by clear ripples yet not showy.","周敦颐《爱莲说》 Zhou Dunyi","flower water"],["我宣布，毕竟没有什么乐趣比得上读书！","I declare after all there is no enjoyment like reading!","简·奥斯汀 Jane Austen","reading people"],["不畏浮云遮望眼，自缘身在最高层。","I do not fear clouds blocking my view, for I stand on the highest level.","王安石 Wang Anshi","mountain sky"],["不论绅士还是淑女，不喜欢好小说的人，一定愚蠢得无可救药。","The person, be it gentleman or lady, who has not pleasure in a good novel, must be intolerably stupid.","简·奥斯汀 Jane Austen","reading people"],["春风又绿江南岸，明月何时照我还？","The spring wind greens the south bank again; when will the bright moon light my way home?","王安石 Wang Anshi","spring water night home"],["没有什么魅力比得上一颗温柔的心。","There is no charm equal to tenderness of heart.","简·奥斯汀 Jane Austen","people"],["莫听穿林打叶声，何妨吟啸且徐行。","Never mind the rain beating through the leaves; why not chant and walk on slowly.","苏轼 Su Shi","water road tree"],["我不是鸟，没有罗网能困住我。","I am no bird; and no net ensnares me.","夏洛蒂·勃朗特 Charlotte Brontë","bird people"],["人生如逆旅，我亦是行人。","Life is an inn along the road, and I too am a traveller.","苏轼 Su Shi","road"],["我们活着，若不是为了让彼此的生活少些艰难，又是为了什么？","What do we live for, if it is not to make life less difficult to each other?","乔治·艾略特 George Eliot","people"],["旧书不厌百回读，熟读深思子自知。","Old books never tire with a hundred readings; read them closely, think deeply, and you will know.","苏轼 Su Shi","reading"],["世界日益增长的善，部分有赖于那些不载入史册的行为。","The growing good of the world is partly dependent on unhistoric acts.","乔治·艾略特 George Eliot",""],["博观而约取，厚积而薄发。","Read widely, take sparingly; store up deeply, release a little at a time.","苏轼 Su Shi","reading"],["那是最好的时代，那是最坏的时代。","It was the best of times, it was the worst of times.","狄更斯 Charles Dickens",""],["腹有诗书气自华。","With poetry and books within, one's bearing shines.","苏轼 Su Shi","reading people"],["能为别人减轻负担的人，在这世上都不是无用的。","No one is useless in this world who lightens the burdens of another.","狄更斯 Charles Dickens","people work"],["人生识字忧患始。","Worries begin the day you learn to read.","苏轼 Su Shi","reading"],["幸福的家庭都是相似的，不幸的家庭各有各的不幸。","All happy families are alike; each unhappy family is unhappy in its own way.","托尔斯泰 Leo Tolstoy","people home"],["竹外桃花三两枝，春江水暖鸭先知。","Beyond the bamboo, two or three sprays of peach; the ducks are first to know the spring river is warm.","苏轼 Su Shi","spring flower water bird"],["最强大的两个战士，是耐心和时间。","The two most powerful warriors are patience and time.","托尔斯泰 Leo Tolstoy",""],["不识庐山真面目，只缘身在此山中。","I cannot see Mount Lu's true face, because I am standing inside it.","苏轼 Su Shi","mountain"],["美将拯救世界。","Beauty will save the world.","陀思妥耶夫斯基 Dostoevsky",""],["但愿人长久，千里共婵娟。","May we all live long, and share the moon a thousand li apart.","苏轼 Su Shi","night people"],["经典，就是人人称赞却没人去读的书。","Classic: a book which people praise and don't read.","马克·吐温 Mark Twain","reading"],["回首向来萧瑟处，归去，也无风雨也无晴。","Looking back at the bleak place I passed: going home, there is neither storm nor sunshine.","苏轼 Su Shi","water road"],["我们都身处阴沟，但仍有人仰望星空。","We are all in the gutter, but some of us are looking at the stars.","王尔德 Oscar Wilde","night city"],["人间有味是清欢。","The true taste of life is in quiet joys.","苏轼 Su Shi","home"],["一本书如果不能让人一读再读，那就根本不值得读。","If one cannot enjoy reading a book over and over again, there is no use in reading it at all.","王尔德 Oscar Wilde","reading"],["一蓑烟雨任平生。","In a straw cape through misty rain, I let my whole life take its course.","苏轼 Su Shi","water road"],["经验不过是我们给错误起的名字。","Experience is simply the name we give our mistakes.","王尔德 Oscar Wilde",""],["问渠那得清如许？为有源头活水来。","How is the channel so clear? Because fresh water flows from the source.","朱熹 Zhu Xi","water"],["回到昨天没有用，因为那时的我是另一个人。","It's no use going back to yesterday, because I was a different person then.","刘易斯·卡罗尔 Lewis Carroll",""],["半亩方塘一鉴开，天光云影共徘徊。","A half-acre pond opens like a mirror; skylight and cloud shadows drift across it.","朱熹 Zhu Xi","water sky"],["从开头开始，一直走到结尾，然后停下。","Begin at the beginning, and go on till you come to the end: then stop.","刘易斯·卡罗尔 Lewis Carroll",""],["等闲识得东风面，万紫千红总是春。","You easily know the face of the east wind: a thousand reds and purples, all of it spring.","朱熹 Zhu Xi","spring flower"],["怀着希望旅行，胜过抵达。","To travel hopefully is a better thing than to arrive.","史蒂文森 R. L. Stevenson","road"],["读书有三到，谓心到，眼到，口到。","Reading needs three things present: the mind, the eyes and the mouth.","朱熹 Zhu Xi","reading"],["读得多、走得多的人，见得多，也知道得多。","He who reads much and walks much, sees much and knows much.","塞万提斯 Cervantes","reading road"],["读书切戒在慌忙，涵泳工夫兴味长。","In reading, beware of haste; slow immersion brings a lasting pleasure.","陆九渊 Lu Jiuyuan","reading"],["光活着是不够的，还要有阳光、自由和一点花的芬芳。","Just living is not enough; one must have sunshine, freedom, and a little flower.","安徒生 Hans Christian Andersen","flower sky"],["纸上得来终觉浅，绝知此事要躬行。","What comes from paper always feels shallow; to truly know a thing, you must do it.","陆游 Lu You","reading work"],["我不怕风暴，因为我在学习如何驾驶我的船。","I'm not afraid of storms, for I'm learning how to sail my ship.","奥尔科特 Louisa May Alcott","sea"],["山重水复疑无路，柳暗花明又一村。","Hills and rivers seem to close the way — then willows and flowers, another village.","陆游 Lu You","mountain water spring city"],["想到明天是新的一天，还没有犯任何错误，不是很好吗？","Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?","蒙哥马利 L. M. Montgomery","time sky"],["古人学问无遗力，少壮工夫老始成。","The ancients spared no effort in learning; work begun in youth bears fruit in age.","陆游 Lu You","reading"],["知己并不像我从前以为的那样稀少。","Kindred spirits are not so scarce as I used to think.","蒙哥马利 L. M. Montgomery","people"],["小楼一夜听春雨，深巷明朝卖杏花。","All night in the small tower I hear spring rain; tomorrow, down the deep lane, apricot blossoms for sale.","陆游 Lu You","spring water city flower"],["文学是我的乌托邦。","Literature is my Utopia.","海伦·凯勒 Helen Keller","reading"],["莫等闲，白了少年头，空悲切。","Don't idle until your young hair turns white, and grieve in vain.","岳飞 Yue Fei","time"],["乐观是引向成就的信念。","Optimism is the faith that leads to achievement.","海伦·凯勒 Helen Keller",""],["众里寻他千百度，蓦然回首，那人却在，灯火阑珊处。","I searched the crowd a thousand times; turning suddenly, there they were, where the lamplight was dim.","辛弃疾 Xin Qiji","night people city"],["一本书必须是砍向我们内心冰封之海的斧头。","A book must be the axe for the frozen sea within us.","卡夫卡 Franz Kafka","winter sea reading"],["青山遮不住，毕竟东流去。","Green hills cannot hold it back; in the end the river flows east.","辛弃疾 Xin Qiji","mountain water"],["对心中尚未解决的一切保持耐心，试着去爱问题本身。","Be patient toward all that is unsolved in your heart, and try to love the questions themselves.","里尔克 Rilke",""],["书卷多情似故人，晨昏忧乐每相亲。","Books are as warm as old friends; morning and evening, in sorrow or joy, they stay close.","于谦《观书》 Yu Qian","reading"],["生如夏花之绚烂，死如秋叶之静美。","Let life be beautiful like summer flowers and death like autumn leaves.","泰戈尔 Tagore","flower autumn"],["眼前直下三千字，胸次全无一点尘。","Three thousand characters flow before my eyes, and not a speck of dust remains in my heart.","于谦《观书》 Yu Qian","reading"],["世界以痛吻我，要我报之以歌。","The world has kissed my soul with its pain, asking for its return in songs.","泰戈尔 Tagore","music"],["不要人夸好颜色，只留清气满乾坤。","I need no praise for my colour; I leave only a pure fragrance filling heaven and earth.","王冕 Wang Mian","flower winter"],["如果你因失去了太阳而流泪，那么你也将失去群星了。","If you shed tears when you miss the sun, you also miss the stars.","泰戈尔 Tagore","night sky"],["学贵知疑，小疑则小进，大疑则大进。","In learning, doubt is precious: small doubts, small progress; great doubts, great progress.","陈献章 Chen Xianzhang",""],["工作是看得见的爱。","Work is love made visible.","纪伯伦 Kahlil Gibran","work"],["知是行之始，行是知之成。","Knowing is the beginning of doing; doing is the completion of knowing.","王阳明 Wang Yangming",""],["林中两条路分岔，而我选了人迹更少的那条。","Two roads diverged in a wood, and I — I took the one less traveled by.","弗罗斯特 Robert Frost","road tree autumn"],["破山中贼易，破心中贼难。","It is easy to defeat the bandits in the mountains, hard to defeat those in the heart.","王阳明 Wang Yangming",""],["树林可爱，幽暗而深邃，但我还有诺言要遵守。","The woods are lovely, dark and deep, but I have promises to keep.","弗罗斯特 Robert Frost","winter tree night road"],["人须在事上磨，方立得住。","One must be tempered in real affairs in order to stand firm.","王阳明 Wang Yangming",""],["轻轻地踩，因为你踩着我的梦。","Tread softly because you tread on my dreams.","叶芝 W. B. Yeats","people"],["此心光明，亦复何言。","This heart is bright; what more is there to say.","王阳明 Wang Yangming",""],["我不希望女性拥有支配男性的权力，而是拥有支配自己的权力。","I do not wish them to have power over men; but over themselves.","沃斯通克拉夫特 Mary Wollstonecraft",""],["读万卷书，行万里路。","Read ten thousand books; travel ten thousand li.","董其昌 Dong Qichang","reading road"],["女人要写小说，必须有钱，还要有一间自己的房间。","A woman must have money and a room of her own if she is to write fiction.","伍尔夫 Virginia Woolf","reading home people"],["宠辱不惊，看庭前花开花落；去留无意，望天上云卷云舒。","Unmoved by favour or disgrace, watch the flowers bloom and fall; careless of staying or going, watch the clouds gather and drift.","《小窗幽记》 Xiaochuang Youji","flower garden sky"],["很少有人懂得如何变老。","Few people know how to be old.","拉罗什福科 La Rochefoucauld",""],["咬得菜根，百事可做。","If you can chew vegetable roots, you can do anything.","《菜根谭》 Caigentan","food"],["宝剑锋从磨砺出，梅花香自苦寒来。","A sword's edge comes from grinding; the plum's fragrance comes from bitter cold.","《警世贤文》 Chinese maxim","winter flower"],["不经一番寒彻骨，怎得梅花扑鼻香。","Without a cold that cuts to the bone, how could the plum blossom smell so sweet?","黄檗禅师 Huangbo","winter flower"],["一年之计在于春，一日之计在于晨。","The year's plan is made in spring; the day's plan is made in the morning.","古语 Chinese saying","spring"],["读书之乐乐何如？绿满窗前草不除。","What is the joy of reading like? Green fills the window, and I leave the grass uncut.","翁森《四时读书乐》 Weng Sen","reading spring home"],["世事洞明皆学问，人情练达即文章。","To see clearly through worldly affairs is learning; to understand people well is literature.","曹雪芹《红楼梦》 Cao Xueqin","people"],["假作真时真亦假，无为有处有还无。","When the false is taken for true, the true becomes false; where nothing is taken for something, something becomes nothing.","曹雪芹《红楼梦》 Cao Xueqin",""],["满纸荒唐言，一把辛酸泪。","Pages full of absurd words, a handful of bitter tears.","曹雪芹《红楼梦》 Cao Xueqin",""],["千磨万击还坚劲，任尔东西南北风。","Ground and struck a thousand times, it stands firm, whatever wind may blow.","郑燮 Zheng Banqiao","tree mountain"],["咬定青山不放松，立根原在破岩中。","Gripping the green hill, never letting go, its roots are set in broken rock.","郑燮 Zheng Banqiao","mountain tree"],["删繁就简三秋树，领异标新二月花。","Pare away the clutter like trees in autumn; stand out fresh like flowers in February.","郑燮 Zheng Banqiao","tree autumn flower"],["江山代有才人出，各领风骚数百年。","Every age brings forth new talents, each leading for a few hundred years.","赵翼 Zhao Yi",""],["落红不是无情物，化作春泥更护花。","Fallen petals are not heartless; they turn to spring soil to nourish the flowers.","龚自珍 Gong Zizhen","flower spring"],["学而不已，阖棺乃止。","Learning never stops until the coffin is closed.","《韩诗外传》 Hanshi Waizhuan",""]];
+/* daily painting: Art Institute of Chicago open API (public-domain paintings), with the list above as fallback */
+function dayIndex(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+/* themes: painting words (title + museum subject labels) -> quote tags */
+var TH={landscape:"landscapes?|countryside|fields?|meadows?|view of|vista",water:"rivers?|streams?|lakes?|ponds?|water|canals?|waterfalls?|rain|seine|thames|brook|fountain",
+ sea:"seas?|seascapes?|ocean|coast|beach|harbou?rs?|boats?|ships?|marine|waves|sailing|sailboats?",mountain:"mountains?|hills?|cliffs?|valley|alps|rocks|peaks?",
+ night:"night|moon|moonlight|evening|nocturne|twilight|dusk|stars",spring:"spring|blossoms?|orchards?|april",autumn:"autumn|harvest|haystacks?|october",
+ winter:"winter|snow|ice|frost|skating",flower:"flowers?|floral|bouquet|roses?|lily|lilies|iris|irises|peony|peonies|chrysanthemums?|sunflowers?|lotus|tulips?",
+ tree:"trees?|forests?|woods?|woodland|pines?|willows?|bamboo|poplars?|oaks?|olive",garden:"gardens?|park",
+ people:"portraits?|self-portrait|woman|women|man|men|girl|boy|family|mother|child|children|couple|lady|figures?|friends|gentleman|people",
+ reading:"reading|books?|letter|writing|scholars?|library|study|philosopher|reader|jerome",city:"city|cityscape|streets?|town|paris|venice|london|village|caf[eé]|boulevard|square",
+ road:"road|path|journey|travell?ers?|wanderer|pilgrims?",sky:"sky|clouds?|sunset|sunrise|sun",bird:"birds?|ducks?|goose|geese|heron|cranes?|swallows?|owl|rooster|peacock",
+ horse:"horses?|rider|riders",music:"music|musicians?|guitar|piano|violin|lute|singers?|concert|dancers?|dance",
+ work:"farm|peasants?|labou?rers?|workers?|plowing|ploughing|gleaners|workshop|washerwomen",home:"interior|room|home|house|kitchen",
+ food:"fruit|apples|pears|still life|food|bread",fruit:"fruit|peaches",beauty:"venus|beauty|muse"};
+function themesOf(text){var s=" "+String(text||"").toLowerCase()+" ",out=[],k;
+  for(k in TH){var m=s.match(new RegExp("(^|[^a-z])("+TH[k]+")(?![a-z])","g"));if(m)out.push([k,m.length])}
+  out.sort(function(a,b){return b[1]-a[1]});return out.map(function(x){return x[0]})}
+function chooseQuote(n,text){
+  var map=lsGet("dailyArt.qmap")||{}, d; if(map[n]!=null&&Q[map[n]])return map[n];
+  var block={};for(d in map){if(+d!==n&&Math.abs(+d-n)<180)block[map[d]]=1}
+  var th=themesOf(text), best=0, cands=[], i, j;
+  for(i=0;i<Q.length&&th.length;i++){if(block[i])continue;var tg=" "+(Q[i][3]||"")+" ",sc=0;
+    for(j=0;j<th.length;j++)if(tg.indexOf(" "+th[j]+" ")>=0)sc+=th.length-j;
+    if(sc>best){best=sc;cands=[i]}else if(sc&&sc===best)cands.push(i)}
+  var pick;
+  if(cands.length)pick=cands[((n*7)%cands.length+cands.length)%cands.length];
+  else{pick=((n*97)%Q.length+Q.length)%Q.length;for(j=0;j<Q.length&&block[pick];j++)pick=(pick+97)%Q.length}
+  map[n]=pick;for(d in map)if(Math.abs(+d-n)>400)delete map[d];lsSet("dailyArt.qmap",map);return pick}
+function quoteFor(it,n){if(it.q==null||!Q[it.q])it.q=chooseQuote(n,it.text||it.title);return Q[it.q]}
+function WM(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w}
+function curated(n,k){var a=ART[((n+k)%ART.length+ART.length)%ART.length];return {src:"wm",title:a[0],text:a[2]+" "+a[0],sub:a[1]+"  /  "+a[2],img:WM(a[3],960),img2:WM(a[3],500),thumb:WM(a[3],120)}}
+var AIC="https://api.artic.edu/api/v1/artworks", AIC_F0="&fields=id,title,artist_display,date_display,image_id,is_public_domain,artwork_type_title", AIC_F=AIC_F0+",subject_titles,term_titles,classification_titles";
+function xget(u,ok,bad){if(u.indexOf(AIC_F)>=0)return xget0(u,ok,function(e){if(e===400||e===403||e===422)xget0(u.replace(AIC_F,AIC_F0),ok,bad);else bad(e)});return xget0(u,ok,bad)}
+function xget0(u,ok,bad){var done=false,x=new XMLHttpRequest();function fail(why){if(!done){done=true;bad(why)}}
+  try{x.open("GET",u);x.timeout=15000;x.onload=function(){if(done)return;if(x.status!==200)return fail(x.status);var j;try{j=JSON.parse(x.responseText)}catch(e){return fail("json")}done=true;ok(j)};
+    x.onerror=function(){fail("net")};x.ontimeout=function(){fail("time")};x.send()}catch(e){fail("err")}}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function aicItem(d){var b="https://www.artic.edu/iiif/2/"+d.image_id+"/full/";
+  var tx=[d.title].concat(d.subject_titles||[],d.term_titles||[],d.classification_titles||[]).join(" ");
+  return {src:"aic",title:d.title,text:tx,sub:[d.artist_display,d.date_display].filter(Boolean).join(" · ").replace(/\s*\n\s*/g," · "),img:b+"843,/0/default.jpg",img2:b+"400,/0/default.jpg",thumb:b+"843,/0/default.jpg"}}
+function usable(d,paintOnly){return d&&d.image_id&&d.title&&d.is_public_domain===true&&(!paintOnly||d.artwork_type_title==="Painting")}
+/* pick the k-th usable record in a page, starting from a day-based position */
+function pickFrom(list,start,paintOnly){if(!list||!list.length)return null;for(var i=0;i<list.length;i++){var d=list[(start+i)%list.length];if(usable(d,paintOnly))return d}return null}
+function daily(n,cb){
+  var key="dailyArt.d"+n, c=lsGet(key); if(c&&c.title&&c.img){cb(c);return}
+  var idx=((n*37)%900+900)%900, page=Math.floor(idx/100)+1, pos=idx%100, why=[];
+  function good(d){var it=aicItem(d);it.q=chooseQuote(n,it.text);lsSet(key,it);cb(it)}
+  function s1(){ /* public-domain paintings via search filters */
+    xget(AIC+"/search?query[bool][must][0][term][is_public_domain]=true&query[bool][must][1][term][artwork_type_id]=1&limit=100&page="+page+AIC_F,
+      function(j){var d=pickFrom(j.data,pos,true);if(d)good(d);else{why.push("A0");s2()}},function(e){why.push("A"+e);s2()})}
+  function s2(){ /* keyword search, public-domain only */
+    xget(AIC+"/search?q=oil%20on%20canvas&query[term][is_public_domain]=true&limit=100&page="+page+AIC_F,
+      function(j){var d=pickFrom(j.data,pos,true)||pickFrom(j.data,pos,false);if(d)good(d);else{why.push("B0");s3(0)}},function(e){why.push("B"+e);s3(0)})}
+  function s3(k){ /* plain collection listing, filtered here */
+    var pg=((n*131+k*7)%1300+1300)%1300+1;
+    xget(AIC+"?limit=100&page="+pg+AIC_F,
+      function(j){var d=pickFrom(j.data,pos,true)||pickFrom(j.data,pos,false);if(d)good(d);else if(k<2)s3(k+1);else{why.push("C0");fb()}},function(e){why.push("C"+e);fb()})}
+  function fb(){var it=curated(n,0);it.why=why.join(" ");it.q=chooseQuote(n,it.text);cb(it)}
+  s1();
+}
+
+var HK="dailyArt.hidden";
+function hidden(){try{return localStorage.getItem(HK)==="1"}catch(e){return false}}
+function setHidden(v){try{if(v)localStorage.setItem(HK,"1");else localStorage.removeItem(HK)}catch(e){}draw()}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var el=document.getElementById("artstrip"), gen=0;
+function draw(){
+  var r=location.hash.slice(1)||"overview", g=++gen;
+  if(r!=="overview"){el.style.display="none";return}
+  el.style.display="";
+  if(hidden()){el.className="off";el.innerHTML='<button class="hd" id="ashow">显示今日一画 Show today\'s art</button>';
+    document.getElementById("ashow").onclick=function(){setHidden(false)};return}
+  el.className="";
+  var n=dayIndex(new Date());
+  function put(a){if(g!==gen)return;var q=a?quoteFor(a,n):["","",""];
+    el.innerHTML='<a class="as" href="art.html"><span class="th">'+(a?'<img id="athumb" alt="">':'')+'</span>'
+     +'<span class="tx"><span class="k">今日一画 Today\'s art'+(a?' · '+esc(a.title):'')+'</span>'
+     +'<span class="z" style="display:block">'+esc(q[0])+'</span><span class="e" style="display:block">'+esc(q[1])+'</span></span>'
+     +'<span class="go">›</span></a><button class="hd" id="ahide">隐藏 Hide</button>';
+    document.getElementById("ahide").onclick=function(){setHidden(true)};
+    if(a){var img=document.getElementById("athumb");img.onerror=function(){img.style.display="none"};img.src=a.thumb}}
+  put(null);
+  daily(n,put);
+}
+window.addEventListener("hashchange",draw);
+draw();
+})();
 </script>
 </body>
 </html>
