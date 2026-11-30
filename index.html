@@ -51,6 +51,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .bk .again{margin-top:6px;font-size:13px;padding:6px 10px;min-height:36px}
 .cover{aspect-ratio:2/3;border-radius:8px 12px 12px 8px;position:relative;overflow:hidden;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.12);display:flex;padding:12px;color:#fff}
 .cover img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.due{color:#b23a35;font-weight:600;border:1px solid #b23a35;border-radius:6px;padding:0 5px;font-size:12px;margin-left:2px}
+.journey{display:flex;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.journey span{margin:0 10px 6px 0;padding:4px 10px;border:1px solid var(--line);border-radius:20px;white-space:nowrap}
+.journey span i{font-style:normal;color:var(--mute);margin-right:4px}
+.fmt{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:2px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;margin-top:22px}
+.chips button{margin:0 8px 6px 0;padding:6px 14px;min-height:36px;font-size:14px;border-radius:20px}
+.chips button.ghost.on,.chips button.on{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
 .covpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .covpick button{padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--line);height:96px;min-height:0}
 .covpick img{width:100%;height:100%;object-fit:cover;display:block}
@@ -134,7 +142,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
     const x = askPages && S.sessions.find((q) => q.id === askPages);
     if (!x) return "";
     const bk = book(x.book), lp = lastPage2(x.book, x.id);
-    return `<form id="pgf" class="card" style="margin-bottom:14px;border-color:var(--acc)"><div class="sub">\u521A\u8BB0\u5F55 Just saved \xB7 ${esc(bk ? bk.title : "")} \xB7 ${fmt(x.min)}</div>
+    return `<form id="pgf" class="card" style="margin-bottom:14px;border-color:var(--teal)"><div class="sub">\u521A\u8BB0\u5F55 Just saved \xB7 ${esc(bk ? bk.title : "")} \xB7 ${fmt(x.min)}</div>
    <h3 style="margin:6px 0 8px">\u8FD9\u6B21\u8BFB\u4E86\u54EA\u51E0\u9875\uFF1F Which pages did you read?</h3>
    <div class="row"><label style="flex:1;min-width:110px">\u4ECE\u7B2C From page<input type="number" name="p1" min="1" inputmode="numeric" value="${lp ? lp : ""}"></label><label style="flex:1;min-width:110px">\u5230\u7B2C To page<input type="number" name="p2" min="1" inputmode="numeric"></label></div>
    <div class="row" style="margin-top:10px"><button class="pri">\u4FDD\u5B58\u9875\u7801 Save pages</button><button type="button" class="ghost" id="pgskip">\u8DF3\u8FC7 Skip</button></div></form>`;
@@ -286,10 +294,10 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
    <div class="wk">${WD.map(([z, e]) => `<span>${z}<br>${e}</span>`).join("")}</div></div>`;
   }, shelfItem2 = function(b) {
     const t = totals2(b.id);
-    return (b.status === "done" ? `<div class="bk">` : "") + `<a class="book" href="#book-${esc(b.id)}">${cover2(b)}<div class="t">${esc(b.title)}</div><div class="m">${fmt(t.m)} \xB7 ${t.days} \u5929 days${b.rating ? " \xB7 " + "\u2605".repeat(b.rating) : ""}${doneReads(b) > 1 ? ` \xB7 <b>\xD7${doneReads(b)}</b>` : ""}${b.status === "reading" && readNo(b) > 1 ? ` \xB7 \u7B2C${readNo(b)}\u904D Read #${readNo(b)}` : ""}${b.status === "reading" && lastPage2(b.id) ? ` \xB7 p. ${lastPage2(b.id)}` : ""}</div>${b.status === "done" && b.note ? `<div class="note">\u201C${esc(b.note)}\u201D</div>` : ""}</a>` + (b.status === "done" ? `<button class="ghost again" data-again="${esc(b.id)}">\u21BB \u518D\u8BFB\u4E00\u904D Read again</button></div>` : "");
+    return (b.status === "done" ? `<div class="bk">` : "") + `<a class="book" href="#book-${esc(b.id)}">${cover2(b)}<div class="t">${esc(b.title)}</div><div class="m">${fmt(t.m)} \xB7 ${t.days} \u5929 days${b.rating ? " \xB7 " + "\u2605".repeat(b.rating) : ""}${doneReads(b) > 1 ? ` \xB7 <b>\xD7${doneReads(b)}</b>` : ""}${b.status === "reading" && readNo(b) > 1 ? ` \xB7 \u7B2C${readNo(b)}\u904D Read #${readNo(b)}` : ""}${b.status === "reading" && lastPage2(b.id) ? ` \xB7 p. ${lastPage2(b.id)}` : ""}${b.format ? " " + fmtTag(b) : ""}</div>${b.status === "done" && b.note ? `<div class="note">\u201C${esc(b.note)}\u201D</div>` : ""}</a>` + (b.status === "done" ? `<button class="ghost again" data-again="${esc(b.id)}">\u21BB \u518D\u8BFB\u4E00\u904D Read again</button></div>` : "");
   }, wishList2 = function(g) {
-    const L = S.books.filter((b) => b.status === "wish" && (TYPES[b.type] || TYPES.other)[2] === g);
-    return `<div class="card"><h3 style="color:${GROUPS[g][1]}">${GROUPS[g][0]} (${L.length})</h3>${L.length ? L.map((b) => `<div class="wish"><i style="background:${(TYPES[b.type] || TYPES.other)[1]}"></i><div><a href="#book-${esc(b.id)}">${esc(b.title)}</a><div class="sub">${esc(b.author)}${b.author ? " \xB7 " : ""}${(TYPES[b.type] || TYPES.other)[0]}</div></div><button class="ghost" data-go="${esc(b.id)}">\u5F00\u59CB\u8BFB Start</button></div>`).join("") : `<p class="empty">\u8FD8\u6CA1\u6709 Nothing yet.</p>`}</div>`;
+    const L = S.books.filter((b) => b.status === "wish" && fmtOK(b) && (TYPES[b.type] || TYPES.other)[2] === g).sort((a, b) => (a.plan || "9999") < (b.plan || "9999") ? -1 : (a.plan || "9999") > (b.plan || "9999") ? 1 : 0);
+    return `<div class="card"><h3 style="color:${GROUPS[g][1]}">${GROUPS[g][0]} (${L.length})</h3>${L.length ? L.map((b) => `<div class="wish"><i style="background:${(TYPES[b.type] || TYPES.other)[1]}"></i><div><a href="#book-${esc(b.id)}">${esc(b.title)}</a><div class="sub">${esc(b.author)}${b.author ? " \xB7 " : ""}${(TYPES[b.type] || TYPES.other)[0]}${b.format ? " \xB7 " + fmtTag(b) : ""}${b.plan ? " \xB7 " + planTxt(b) : ""}</div></div><button class="ghost" data-go="${esc(b.id)}">\u5F00\u59CB\u8BFB Start</button></div>`).join("") : `<p class="empty">\u8FD8\u6CA1\u6709 Nothing yet.</p>`}</div>`;
   }, monthView2 = function() {
     var _a;
     const now = /* @__PURE__ */ new Date();
@@ -335,13 +343,14 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       })()}</a><span class="sub">${fmt(m)}</span><span class="bar" style="width:${m / rmx * 100}%;background:${(TYPES[(_b = book(id)) == null ? void 0 : _b.type] || TYPES.other)[1]}"></span></div>`;
     }).join("") : `<p class="empty">\u8FD9\u4E2A\u6708\u8FD8\u6CA1\u6709\u8BB0\u5F55 No reading logged this month.</p>`}</div></section>`;
   }, booksView2 = function() {
-    const reading = S.books.filter((b) => b.status === "reading"), done = S.books.filter((b) => b.status === "done").sort((x, y) => (y.finished || "").localeCompare(x.finished || ""));
+    const reading = S.books.filter((b) => b.status === "reading" && fmtOK(b)), done = S.books.filter((b) => b.status === "done" && fmtOK(b)).sort((x, y) => (y.finished || "").localeCompare(x.finished || ""));
     const doneG = (g) => done.filter((b) => (TYPES[b.type] || TYPES.other)[2] === g);
     return `<section class="card" style="margin-top:20px"><h2>\u6DFB\u52A0 Add a book or article</h2>
    <form class="grid" id="addb"><label>\u4E66\u540D / \u6807\u9898 Title<input name="title" required maxlength="160"></label><label><span id="alab">${authLabel(Object.keys(TYPES)[0])}</span><input name="author" maxlength="80" id="aauth"></label>
    <label>\u7C7B\u578B Type<select name="type" id="atype">${Object.entries(TYPES).map(([k, [n, , g]]) => `<option value="${k}">${n}\uFF08${GROUPS[g][0]}\uFF09</option>`).join("")}</select></label>
-   <label>\u653E\u5230 Add to<select name="status"><option value="reading">\u5728\u8BFB Reading</option><option value="wish">\u60F3\u8BFB Wish list</option><option value="done">\u8BFB\u5B8C Finished (already read)</option></select></label><button class="pri">\u6DFB\u52A0 Add</button></form></section>
-   <section style="margin-top:24px"><h2>\u5728\u8BFB Reading (${reading.length})</h2>${reading.length ? `<div class="shelf">${reading.map(shelfItem2).join("")}</div>` : `<p class="empty">\u7A7A Empty</p>`}</section>
+   <label>\u653E\u5230 Add to<select name="status" id="astatus"><option value="reading">\u5728\u8BFB Reading</option><option value="wish">\u60F3\u8BFB Wish list</option><option value="done">\u8BFB\u5B8C Finished (already read)</option></select></label><label>\u5F62\u5F0F Format<select name="format">${Object.entries(FORMATS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label><label id="aplan" style="display:none">\u8BA1\u5212\u8BFB Plan to read by\uFF08\u53EF\u4E0D\u586B optional\uFF09<input type="date" name="plan"></label><button class="pri">\u6DFB\u52A0 Add</button></form></section>
+   <div class="chips">${[["all", "\u5168\u90E8 All"]].concat(Object.entries(FORMATS)).map(([k, v]) => `<button class="ghost${fmtFilter === k ? " on" : ""}" data-fmt="${k}">${v}</button>`).join("")}</div>
+   <section style="margin-top:14px"><h2>\u5728\u8BFB Reading (${reading.length})</h2>${reading.length ? `<div class="shelf">${reading.map(shelfItem2).join("")}</div>` : `<p class="empty">\u7A7A Empty</p>`}</section>
    <section style="margin-top:24px"><h2>\u60F3\u8BFB Wish list</h2><div class="two">${wishList2("acad")}${wishList2("fun")}</div></section>
    <section style="margin-top:24px"><h2>\u8BFB\u5B8C Finished (${done.length})</h2>${done.length ? ["acad", "fun"].map((g) => doneG(g).length ? `<h3 style="margin-top:14px;color:${GROUPS[g][1]}">${GROUPS[g][0]} (${doneG(g).length})</h3><div class="shelf">${doneG(g).map(shelfItem2).join("")}</div>` : "").join("") : `<p class="empty">\u8BFB\u5B8C\u7684\u4E66\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC Finished books appear here.</p>`}</section>`;
   }, bookView2 = function(id) {
@@ -351,15 +360,22 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
     return `<section class="card bookhead" style="margin-top:20px">
    <div>${cover2(b)}<div class="row" style="margin-top:10px"><button id="findcov">\u5728\u7F51\u4E0A\u627E\u5C01\u9762 Find cover online</button>${b.cover ? `<button class="ghost" id="rmcov">\u53BB\u6389\u5C01\u9762 Remove</button>` : ""}</div>
     <label style="margin-top:8px">\u6216\u4E0A\u4F20\u56FE\u7247 Or upload an image<input type="file" accept="image/*" id="cov"></label><div id="covpick"></div></div>
-   <div><h2>${esc(b.title)}</h2><div class="sub">${b.author ? (isMag(b.type) ? "\u4E3B\u9898 Topic: " : "") + esc(b.author) + " \xB7 " : ""}${(TYPES[b.type] || TYPES.other)[0]} \xB7 ${GROUPS[(TYPES[b.type] || TYPES.other)[2]][0]}</div>
+   <div><h2>${esc(b.title)}</h2><div class="sub">${b.author ? (isMag(b.type) ? "\u4E3B\u9898 Topic: " : "") + esc(b.author) + " \xB7 " : ""}${(TYPES[b.type] || TYPES.other)[0]} \xB7 ${GROUPS[(TYPES[b.type] || TYPES.other)[2]][0]}${b.format ? " \xB7 " + FORMATS[b.format] : ""}</div>
     <button class="ghost" id="editb" style="margin-top:8px;font-size:13px;padding:6px 12px;min-height:36px">\u270E \u7F16\u8F91\u4FE1\u606F Edit info</button>
     <form id="editf" class="card" style="margin-top:10px;display:none">
       <label>\u4E66\u540D / \u6807\u9898 Title<input name="title" required maxlength="160" value="${esc(b.title)}"></label>
       <label style="margin-top:8px"><span id="elab">${authLabel(b.type)}</span><input name="author" maxlength="80" value="${esc(b.author || "")}" placeholder="${authHint(b.type)}" id="eauth"></label>
       <label style="margin-top:8px">\u7C7B\u578B Type<select name="type" id="etype">${Object.entries(TYPES).map(([k, [n, , g]]) => `<option value="${k}"${k === b.type ? " selected" : ""}>${n}\uFF08${GROUPS[g][0]}\uFF09</option>`).join("")}</select></label>
+      <label style="margin-top:8px">\u5F62\u5F0F Format<select name="format"><option value="">\u672A\u8BBE\u7F6E Not set</option>${Object.entries(FORMATS).map(([k, v]) => `<option value="${k}"${k === b.format ? " selected" : ""}>${v}</option>`).join("")}</select></label>
+      <div class="row" style="margin-top:8px"><label style="flex:1;min-width:140px">\u52A0\u5165\u65E5\u671F Added on<input type="date" name="added" value="${esc(b.added || "")}"></label><label style="flex:1;min-width:140px">\u8BA1\u5212\u8BFB Plan to read by<input type="date" name="plan" value="${esc(b.plan || "")}"></label></div>
       <div class="row" style="margin-top:12px"><button class="pri">\u4FDD\u5B58 Save</button><button type="button" class="ghost" id="editc">\u53D6\u6D88 Cancel</button></div>
     </form>
     <div class="stats" style="margin-top:12px">${[["\u7D2F\u8BA1 Total", fmtV(t.m)], ["\u9605\u8BFB\u5929\u6570 Days", V(t.days + " \u5929", t.days + " days")], ["\u5F00\u59CB Started", t.first || "\u2014"], ["\u6700\u8FD1 Last read", t.last || "\u2014"]].map(([k, v]) => `<div class="stat"><div class="v" style="font-size:20px">${v}</div><div class="k">${k}</div></div>`).join("")}</div>
+    ${(() => {
+      const J = [["\u52A0\u5165 Added", b.added], ["\u8BA1\u5212 Plan", b.plan], ["\u5F00\u59CB Started", t.first], ["\u8BFB\u5B8C Finished", b.status === "done" ? b.finished : ""]].filter((x) => x[1]);
+      return J.length && (b.added || b.plan) ? `<div class="journey">${J.map(([k, v]) => `<span><i>${k}</i>${esc(v)}</span>`).join("")}${b.status === "wish" && b.plan && b.plan < today() ? `<b class="due" style="align-self:center">\u5230\u671F Due</b>` : ""}</div>` : "";
+    })()}
+    ${b.status === "wish" ? `<label style="margin-top:10px;max-width:240px">\u8BA1\u5212\u8BFB Plan to read by<input type="date" id="planin" value="${esc(b.plan || "")}"></label>` : ""}
     ${lastPage2(b.id) ? `<div class="sub" style="margin-top:8px">\u4E0A\u6B21\u8BFB\u5230\u7B2C ${lastPage2(b.id)} \u9875 Last stopped at p. ${lastPage2(b.id)}</div>` : ""}
     <div class="row" style="margin-top:14px">${b.status === "wish" ? `<button class="pri" data-go="${esc(b.id)}">\u5F00\u59CB\u8BFB Start reading</button>` : `${b.status === "done" ? `<button class="pri" id="again">\u518D\u8BFB\u4E00\u904D Read again</button><button class="ghost" id="tog">\u64A4\u9500\u8BFB\u5B8C Undo finished</button>` : `<button class="pri" id="tog">\u6807\u4E3A\u8BFB\u5B8C Mark finished</button>`}`}<button class="del" id="delb">\u5220\u9664 Delete</button></div>
     ${b.status === "done" ? `<label style="margin-top:10px;max-width:220px">\u8BFB\u5B8C\u65E5\u671F Finished on<input type="date" id="fin" value="${esc(b.finished || "")}"></label>` : ""}
@@ -425,7 +441,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
     save2();
     toast2("\u7B2C" + readNo(bk) + "\u904D\u5F00\u59CB Read #" + readNo(bk) + " started");
   }, bind2 = function() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C, _D, _E;
     (_a = $("#clr")) == null ? void 0 : _a.addEventListener("click", () => {
       clearSample2();
       save2({ keepSample: true });
@@ -513,16 +529,23 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       monthCursor = [y, m];
       render2();
     });
-    (_l = $("#atype")) == null ? void 0 : _l.addEventListener("change", (e) => {
+    for (const x of document.querySelectorAll("[data-fmt]")) x.addEventListener("click", () => {
+      fmtFilter = x.dataset.fmt;
+      render2();
+    });
+    (_l = $("#astatus")) == null ? void 0 : _l.addEventListener("change", (e) => {
+      $("#aplan").style.display = e.target.value === "wish" ? "" : "none";
+    });
+    (_m = $("#atype")) == null ? void 0 : _m.addEventListener("change", (e) => {
       $("#alab").textContent = authLabel(e.target.value);
       $("#aauth").placeholder = authHint(e.target.value);
     });
-    (_m = $("#addb")) == null ? void 0 : _m.addEventListener("submit", (e) => {
+    (_n = $("#addb")) == null ? void 0 : _n.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
       if (S.sample) clearSample2();
       const st = f.get("status"), id2 = uid("b");
-      S.books.push({ id: id2, title: f.get("title").trim(), author: f.get("author").trim(), type: f.get("type"), status: st === "wish" ? "wish" : st === "done" ? "done" : "reading", rating: 0, cover: "", finished: st === "done" ? today() : void 0 });
+      S.books.push({ id: id2, title: f.get("title").trim(), author: f.get("author").trim(), type: f.get("type"), status: st === "wish" ? "wish" : st === "done" ? "done" : "reading", rating: 0, cover: "", finished: st === "done" ? today() : void 0, added: today(), plan: st === "wish" && f.get("plan") || void 0, format: f.get("format") || void 0 });
       if (st === "done") {
         justDone = true;
         location.hash = "#book-" + id2;
@@ -531,7 +554,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       autoCover2(id2);
     });
     const id = route2().startsWith("book-") ? route2().slice(5) : null;
-    (_n = $("#adds")) == null ? void 0 : _n.addEventListener("submit", (e) => {
+    (_o = $("#adds")) == null ? void 0 : _o.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = new FormData(e.target), a = f.get("start"), z = f.get("end");
       let m = +f.get("min");
@@ -573,29 +596,36 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       S.sessions = S.sessions.filter((s) => s.id !== b.dataset.ds);
       save2();
     });
-    (_o = $("#editb")) == null ? void 0 : _o.addEventListener("click", () => {
+    (_p = $("#planin")) == null ? void 0 : _p.addEventListener("change", (e) => {
+      book(id).plan = e.target.value || void 0;
+      save2();
+    });
+    (_q = $("#editb")) == null ? void 0 : _q.addEventListener("click", () => {
       const f = $("#editf");
       f.style.display = f.style.display === "none" ? "block" : "none";
       if (f.style.display === "block") f.elements["title"].focus();
     });
-    (_p = $("#editc")) == null ? void 0 : _p.addEventListener("click", () => {
+    (_r = $("#editc")) == null ? void 0 : _r.addEventListener("click", () => {
       $("#editf").style.display = "none";
     });
-    (_q = $("#etype")) == null ? void 0 : _q.addEventListener("change", (e) => {
+    (_s = $("#etype")) == null ? void 0 : _s.addEventListener("change", (e) => {
       $("#elab").textContent = authLabel(e.target.value);
       $("#eauth").placeholder = authHint(e.target.value);
     });
-    (_r = $("#editf")) == null ? void 0 : _r.addEventListener("submit", (e) => {
+    (_t = $("#editf")) == null ? void 0 : _t.addEventListener("submit", (e) => {
       e.preventDefault();
       const el = e.target.elements, bk = book(id), t = el["title"].value.trim();
       if (!t) return;
       bk.title = t;
       bk.author = el["author"].value.trim();
       bk.type = el["type"].value;
+      bk.added = el["added"].value || void 0;
+      bk.format = el["format"].value || void 0;
+      bk.plan = el["plan"].value || void 0;
       save2();
       toast2("\u5DF2\u4FDD\u5B58 Saved");
     });
-    (_s = $("#tog")) == null ? void 0 : _s.addEventListener("click", () => {
+    (_u = $("#tog")) == null ? void 0 : _u.addEventListener("click", () => {
       const bk = book(id);
       if (bk.status === "done") {
         bk.status = "reading";
@@ -611,16 +641,16 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       bk.status = "reading";
       save2();
     });
-    (_t = $("#again")) == null ? void 0 : _t.addEventListener("click", () => readAgain2(id));
+    (_v = $("#again")) == null ? void 0 : _v.addEventListener("click", () => readAgain2(id));
     for (const x of document.querySelectorAll("[data-again]")) x.addEventListener("click", () => {
       readAgain2(x.dataset.again);
       location.hash = "#book-" + x.dataset.again;
     });
-    (_u = $("#fin")) == null ? void 0 : _u.addEventListener("change", (e) => {
+    (_w = $("#fin")) == null ? void 0 : _w.addEventListener("change", (e) => {
       book(id).finished = e.target.value;
       save2();
     });
-    (_v = $("#savenote")) == null ? void 0 : _v.addEventListener("click", () => {
+    (_x = $("#savenote")) == null ? void 0 : _x.addEventListener("click", () => {
       book(id).note = $("#refl").value.trim().slice(0, 400);
       save2();
       toast2("\u5DF2\u4FDD\u5B58 Saved");
@@ -633,7 +663,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       setTimeout(() => $("#refl").focus(), 300);
     }
     let armed = false;
-    (_w = $("#delb")) == null ? void 0 : _w.addEventListener("click", (e) => {
+    (_y = $("#delb")) == null ? void 0 : _y.addEventListener("click", (e) => {
       if (!armed) {
         armed = true;
         e.target.textContent = "\u518D\u70B9\u4E00\u6B21\u786E\u8BA4 Tap again to delete";
@@ -644,11 +674,11 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       location.hash = "#books";
       save2();
     });
-    (_x = $("#rmcov")) == null ? void 0 : _x.addEventListener("click", () => {
+    (_z = $("#rmcov")) == null ? void 0 : _z.addEventListener("click", () => {
       book(id).cover = "";
       save2();
     });
-    (_y = $("#findcov")) == null ? void 0 : _y.addEventListener("click", () => {
+    (_A = $("#findcov")) == null ? void 0 : _A.addEventListener("click", () => {
       const box = $("#covpick"), btn = $("#findcov");
       btn.disabled = true;
       btn.textContent = "\u641C\u7D22\u4E2D Searching\u2026";
@@ -667,7 +697,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
         });
       });
     });
-    (_z = $("#cov")) == null ? void 0 : _z.addEventListener("change", (e) => {
+    (_B = $("#cov")) == null ? void 0 : _B.addEventListener("change", (e) => {
       const f = e.target.files[0];
       if (!f) return;
       const img = new Image();
@@ -682,7 +712,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       };
       img.src = URL.createObjectURL(f);
     });
-    (_A = $("#copy")) == null ? void 0 : _A.addEventListener("click", () => {
+    (_C = $("#copy")) == null ? void 0 : _C.addEventListener("click", () => {
       const t = $("#exp");
       t.style.display = "block";
       t.value = JSON.stringify(S);
@@ -694,7 +724,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
       } catch (e) {
       }
     });
-    (_B = $("#doRestore")) == null ? void 0 : _B.addEventListener("click", () => {
+    (_D = $("#doRestore")) == null ? void 0 : _D.addEventListener("click", () => {
       try {
         const o = JSON.parse($("#restore").value);
         if (!Array.isArray(o.books) || !Array.isArray(o.sessions)) throw 0;
@@ -705,7 +735,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
         toast2("\u683C\u5F0F\u4E0D\u5BF9 Not a valid backup");
       }
     });
-    (_C = $("#csv")) == null ? void 0 : _C.addEventListener("change", (e) => {
+    (_E = $("#csv")) == null ? void 0 : _E.addEventListener("change", (e) => {
       const f = e.target.files[0];
       if (f) f.text().then(importCSV2);
     });
@@ -841,8 +871,14 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
   const readStarts = (b) => [null].concat((b.history || []).slice(1).map((h) => h.started)).concat((b.history || []).length ? [b.readStart || null] : []);
   const doneReads = (b) => (b.history || []).length + (b.status === "done" ? 1 : 0);
   const stars = (n) => n ? "\u2605".repeat(n) + "\u2606".repeat(5 - n) : "\u2606\u2606\u2606\u2606\u2606";
+  const md = (d) => d ? d.slice(5) : "";
+  const planTxt = (b) => b.plan ? `\u8BA1\u5212 Plan ${md(b.plan)}${b.plan < today() ? ` <b class="due">\u5230\u671F Due</b>` : ""}` : "";
   const SAMPLES = [["b1", "\u7EA2\u697C\u68A6"], ["b2", "National Geographic"], ["b3", "A Mathematical Theory of Communication"], ["b4", "Pride and Prejudice"], ["b5", "The Structure of Scientific Revolutions"], ["b1", "\u4E09\u4F53"], ["b2", "\u65E5\u7D4CWOMAN 2022\u5E7411\u6708\u53F7"], ["b3", "Translation and Technology"], ["b4", "\u96EA\u56FD"], ["b5", "Post-editing in practice"]];
   const sampleBooks = () => S.books.filter((b) => SAMPLES.some(([i, t]) => b.id === i && b.title === t));
+  const FORMATS = { digital: "\u7535\u5B50 Digital", print: "\u7EB8\u8D28 Print", audio: "\u6709\u58F0 Audio" };
+  let fmtFilter = "all";
+  const fmtOK = (b) => fmtFilter === "all" || b.format === fmtFilter;
+  const fmtTag = (b) => FORMATS[b.format] ? `<span class="fmt">${FORMATS[b.format]}</span>` : "";
   const isMag = (t) => t === "magazine";
   const authLabel = (t) => isMag(t) ? "\u4E3B\u9898 / \u671F\u53F7 Topic / issue" : "\u4F5C\u8005 Author";
   const authHint = (t) => isMag(t) ? "\u4F8B\u5982 2026\u5E7411\u6708\u53F7 \xB7 AI \u4E13\u9898 e.g. Nov 2026 \xB7 AI issue" : "";

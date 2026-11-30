@@ -21,6 +21,8 @@ A simple, bilingual (Chinese / English) reading tracker that runs in any web bro
 - **Pages** — after stopping the timer, optionally note which pages you read; the tracker remembers where you stopped.
 - **Manual entries** — add a session by start and end time, or just the minutes (pages optional).
 - **Edit info** — fix a title, author or type at any time. For magazines, the author field becomes *Topic / issue*.
+- **Dates** — each book keeps its path: *Added → Plan to read by → Started → Finished*. The wish list is sorted by plan date and marks overdue ones *Due*.
+- **Format** — mark each book as Digital, Print or Audio, and filter the shelf by format.
 - **Sample books** — the tracker starts with a few examples; remove them any time under *Data → Remove sample books*.
 - **Backup & restore** — copy all your data as text and restore it on another device.
 - **Daily art** — a small strip on the overview shows today's painting and a bilingual quote; tap it for the full painting (`art.html`). A different public-domain painting every day, from the Art Institute of Chicago's open collection, paired with one of 366 bilingual quotes (Chinese classics and Western writers, leaning towards reading and learning) chosen to suit the painting. Tap *Hide* if you'd rather not see it.
@@ -63,6 +65,8 @@ Kindle does not let other apps read its reading data, so the timer is started an
 - **页码**：停止计时后可顺手记下这次读了哪几页（可不填），并记住上次读到哪一页。
 - **手动记录**：可按开始/结束时间补记，或只填分钟数（页码可选）。
 - **编辑信息**：随时修改书名、作者或类型。杂志的“作者”一栏会变成“主题 / 期号”。
+- **日期**：每本书记录“加入 → 计划读 → 开始 → 读完”的日期。想读清单按计划日期排序，过期的会标“到期”。
+- **形式**：标记电子、纸质或有声，书架可按形式筛选。
 - **示例书**：开始时自带几本示例书，可随时在“数据 → 删除示例书”中删除。
 - **备份与恢复**：一键导出全部数据，可在其他设备上恢复。
 - **每日一画**：总览页上方有一小条，显示今天的名画和一句中英双语名言，点进去可看大图（`art.html`）。每天一幅不同的公有领域名画，来自芝加哥艺术博物馆的开放馆藏，并从 366 句中英双语名言（中国古典与西方作家，偏重读书与学习）中挑选与画作相配的一句。不想看可以点“隐藏”。
