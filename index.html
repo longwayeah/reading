@@ -50,7 +50,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .book{text-decoration:none;color:inherit;display:block}
 .bk .again{margin-top:6px;font-size:13px;padding:6px 10px;min-height:36px}
 .cover{aspect-ratio:2/3;border-radius:8px 12px 12px 8px;position:relative;overflow:hidden;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.12);display:flex;padding:12px;color:#fff}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
 .covpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .covpick button{padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--line);height:96px;min-height:0}
 .covpick img{width:100%;height:100%;object-fit:cover;display:block}
@@ -58,7 +58,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .cover.def-article,.cover.def-abook{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 9px),linear-gradient(155deg,rgba(255,255,255,.14),rgba(0,0,0,.16))}
 .cover.def-novel,.cover.def-other{background-image:radial-gradient(circle at 80% 12%,rgba(255,255,255,.22) 0 18%,transparent 19%),linear-gradient(155deg,rgba(255,255,255,.14),rgba(0,0,0,.16))}
 .cover.def-magazine,.cover.def-nonfiction{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 6px,transparent 6px 14px),linear-gradient(155deg,rgba(255,255,255,.14),rgba(0,0,0,.16))}
-.cover .dc{position:absolute;inset:9px 9px 9px 14px;border:1px solid rgba(255,255,255,.55);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.cover .dc{position:absolute;top:9px;right:9px;bottom:9px;left:14px;border:1px solid rgba(255,255,255,.55);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .cover .dc i{font-style:normal}
 .cover .dc .tp{position:absolute;top:8px;left:0;right:0;font-size:10px;letter-spacing:.12em;opacity:.85}
 .cover .dc b{font:600 19px/1.25 "Noto Serif SC",serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
@@ -78,7 +78,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin-top:12px}
 label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 .empty{color:var(--mute);padding:18px 0}
-@supports not (aspect-ratio:1){.cal .d{height:52px}.cover{height:220px}.row>*{margin:0 8px 8px 0}nav a{margin:0 6px 6px 0}.cal>*{margin:2px}}
+@supports not (aspect-ratio:1){.cal .d{height:52px}.cover{height:220px}.notice>*{margin-right:10px}.legend>*{margin-right:4px}.bars>*{margin-right:3px}.row>*{margin:0 8px 8px 0}nav a{margin:0 6px 6px 0}.cal>*{margin:2px}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
 .wish{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .wish i{width:10px;height:36px;border-radius:3px;display:block}.wish a{color:inherit;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
@@ -87,6 +87,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
 .hl{outline:3px solid var(--teal);outline-offset:4px;border-radius:12px}
 @media(max-width:600px){.hidesm{display:none}.two{grid-template-columns:minmax(0,1fr)}}
 .bookhead{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:20px}
+.bookhead .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:90px;margin-top:8px}.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
@@ -94,13 +95,14 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
 @media(max-width:600px){.bookhead{grid-template-columns:minmax(0,1fr)}.bookhead .cover{max-width:150px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cal{gap:4px}.cal .d{padding:3px 4px}.cal .d small{display:none}}
 #artstrip{margin:4px 0 14px}
-#artstrip a.as{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fbf7ef}
+#artstrip a.as{display:flex;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fbf7ef}
 #artstrip .th{flex:0 0 64px;width:64px;height:64px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#e9dcc6,#d7c3a3)}
 #artstrip .th img{width:64px;height:64px;object-fit:cover;display:block}
 #artstrip .tx{flex:1;min-width:0}
 #artstrip .k{font-size:12px;color:var(--mute);letter-spacing:.04em}
 #artstrip .z{font-size:16px;line-height:1.4;margin-top:2px}
 #artstrip .e{font-size:13px;font-style:italic;color:var(--mute);line-height:1.35}
+#artstrip .th{margin-right:12px}#artstrip .tx{margin-right:8px}
 #artstrip .go{flex:0 0 auto;font-size:22px;color:var(--mute)}
 #artstrip .hd{display:block;margin:4px 4px 0 auto;background:none;border:0;color:var(--mute);font-size:12px;padding:6px 4px;min-height:32px}
 #artstrip.off .hd{margin:0 0 0 auto}
