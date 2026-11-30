@@ -18,7 +18,10 @@ A simple, bilingual (Chinese / English) reading tracker that runs in any web bro
 - **Shelf** — reading now, a wish list (academic and leisure separately), and finished books with the date you finished. You can also add books you have already read.
 - **Rating & reflection** — rate each book or article (1–5 stars) and write a sentence or two about it.
 - **Rereads** — read something a second or third time with *Read again* (on the shelf under Finished, or on the book's page). Each read keeps its own dates, time, stars and reflection, shown together in a timeline on the book's page.
-- **Manual entries** — add a session by start and end time, or just the minutes.
+- **Pages** — after stopping the timer, optionally note which pages you read; the tracker remembers where you stopped.
+- **Manual entries** — add a session by start and end time, or just the minutes (pages optional).
+- **Edit info** — fix a title, author or type at any time. For magazines, the author field becomes *Topic / issue*.
+- **Sample books** — the tracker starts with a few examples; remove them any time under *Data → Remove sample books*.
 - **Backup & restore** — copy all your data as text and restore it on another device.
 - **Daily art** — a small strip on the overview shows today's painting and a bilingual quote; tap it for the full painting (`art.html`). A different public-domain painting every day, from the Art Institute of Chicago's open collection, paired with one of 366 bilingual quotes (Chinese classics and Western writers, leaning towards reading and learning) chosen to suit the painting. Tap *Hide* if you'd rather not see it.
 - **Covers** — book covers are found online automatically (Google Books, Open Library); tap *Find cover online* to choose another, or upload your own. Books without a cover get a designed one.
@@ -57,7 +60,10 @@ Kindle does not let other apps read its reading data, so the timer is started an
 - **书架**：在读、想读清单（学术和休闲分开）、读完（含完成日期）。也可以直接添加已经读完的书。
 - **评分与读后感**：为每本书或每篇文章打 1–5 星，并写一两句读后感。
 - **重读**：读第二遍、第三遍时点“再读一遍”（在书架“读完”里，或书的页面上）。每一遍都单独记录日期、时长、星级和读后感，并在书的页面上按时间线显示。
-- **手动记录**：可按开始/结束时间补记，或只填分钟数。
+- **页码**：停止计时后可顺手记下这次读了哪几页（可不填），并记住上次读到哪一页。
+- **手动记录**：可按开始/结束时间补记，或只填分钟数（页码可选）。
+- **编辑信息**：随时修改书名、作者或类型。杂志的“作者”一栏会变成“主题 / 期号”。
+- **示例书**：开始时自带几本示例书，可随时在“数据 → 删除示例书”中删除。
 - **备份与恢复**：一键导出全部数据，可在其他设备上恢复。
 - **每日一画**：总览页上方有一小条，显示今天的名画和一句中英双语名言，点进去可看大图（`art.html`）。每天一幅不同的公有领域名画，来自芝加哥艺术博物馆的开放馆藏，并从 366 句中英双语名言（中国古典与西方作家，偏重读书与学习）中挑选与画作相配的一句。不想看可以点“隐藏”。
 - **封面**：自动从网上（Google Books、Open Library）查找书的封面；点“在网上找封面”可换一张，也可以上传自己的图片。找不到封面的书会自动生成一个设计好的封面。
