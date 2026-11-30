@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>测试版 TEST · 阅读记录</title>
+<title>阅读记录 Reading Records</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -107,7 +107,6 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
 </style>
 </head>
 <body>
-<div style="background:#b23a35;color:#fff;text-align:center;padding:8px;font:600 15px system-ui">测试版 TEST VERSION — 这里的记录与正式版分开 Records here are separate from the real tracker</div>
 <div class="band">
   <h1>阅读记录 <span style="font-weight:600;font-size:.6em;color:var(--mute)">Reading Records</span></h1>
   <nav id="nav"><a href="#overview" data-v="overview">总览 Overview</a><a href="#month" data-v="month">月份 Month</a><a href="#books" data-v="books">书架 Shelf</a><a href="#data" data-v="data">数据 Data</a></nav>
@@ -703,7 +702,7 @@ textarea.refl{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1
   };
   const split = (a, f) => `<span style="color:${GROUPS.acad[1]}">\u25CF \u5B66\u672F Academic ${fmt(a)}</span>\u3000<span style="color:${GROUPS.fun[1]}">\u25CF \u4F11\u95F2 Leisure ${fmt(f)}</span>`;
   const stack = (g, mx) => `<div class="stk" style="height:${(g.acad + g.fun) / mx * 100}%" title="\u5B66\u672F ${fmt(g.acad)} \xB7 \u4F11\u95F2 ${fmt(g.fun)}"><i style="flex:${g.fun};background:${GROUPS.fun[1]}"></i><i style="flex:${g.acad};background:${GROUPS.acad[1]}"></i></div>`;
-  const KEY = "readingRecords.test";
+  const KEY = "readingRecords.v1";
   let S = JSON.parse(document.getElementById("state").textContent);
   let stored = false;
   try {
